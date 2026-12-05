@@ -17,13 +17,26 @@
     "yubico",
     "transmitsecurity",
     "coeo",
-    "kerv"
+    "kerv",
+    "isomorphiclabs",
+    "anthropic",
+    "polyai",
+    "tide",
+    "databricks",
+    "fivetran",
+    "mongodb",
+    "cockroachlabs",
+    "graphcore",
+    "scaleai",
+    "dataiku",
+    "starburst"
   ],
   "lever": [
     "palantir",
     "spotify",
     "saviynt",
-    "jumpcloud"
+    "jumpcloud",
+    "zopa"
   ],
   "ashby": [
     "multiverse",
@@ -33,7 +46,27 @@
     "delinea",
     "1password",
     "semperis",
-    "sophos"
+    "sophos",
+    "wayve",
+    "faculty",
+    "cohere",
+    "openai",
+    "quantexa",
+    "causaly",
+    "elevenlabs",
+    "motorway",
+    "trainline",
+    "snowflake",
+    "clickhouse",
+    "flock",
+    "perplexity",
+    "montecarlodata",
+    "lendable",
+    "paddle",
+    "truelayer",
+    "moneybox",
+    "oaknorth",
+    "marshmallow"
   ],
   "smartrecruiters": [
     "BoschGroup",
@@ -41,7 +74,8 @@
     "Version1",
     "Endava",
     "HitachiSolutions",
-    "TelefonicaTech"
+    "TelefonicaTech",
+    "Gousto"
   ],
   "careerLinks": [
     {
@@ -438,12 +472,119 @@
       "name": "Phoenix Software",
       "url": "https://www.phoenixs.co.uk/careers/",
       "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/careers/",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "Google (ML, UK)",
+      "url": "https://www.google.com/about/careers/applications/jobs/results/?location=United%20Kingdom&q=machine%20learning",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "Amazon (ML, UK)",
+      "url": "https://www.amazon.jobs/en/search?base_query=machine+learning&loc_query=United+Kingdom",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "Microsoft (ML, UK)",
+      "url": "https://apply.careers.microsoft.com/careers?q=machine%20learning&lc=United%20Kingdom",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "Arm",
+      "url": "https://careers.arm.com/",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "Ocado Technology",
+      "url": "https://careers.ocadogroup.com/",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "Skyscanner",
+      "url": "https://www.skyscanner.net/jobs",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "Peak",
+      "url": "https://peak.ai/company/careers/",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "AstraZeneca (data science, UK)",
+      "url": "https://careers.astrazeneca.com/search-jobs/data%20science/United%20Kingdom",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "Sky",
+      "url": "https://careers.sky.com/",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "BT Group",
+      "url": "https://jobs.bt.com/",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "Softwire",
+      "url": "https://www.softwire.com/careers/working-at-softwire",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "TPXimpact",
+      "url": "https://www.tpximpact.com/careers/",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "Made Tech",
+      "url": "https://www.madetech.com/careers/",
+      "group": "AI & Python employers"
+    },
+    {
+      "name": "NHS Jobs (SQL)",
+      "url": "https://www.jobs.nhs.uk/candidate/search/results?keyword=SQL",
+      "group": "SQL & data platform employers"
+    },
+    {
+      "name": "Amazon (SQL, UK)",
+      "url": "https://www.amazon.jobs/en/search?base_query=SQL&loc_query=United+Kingdom",
+      "group": "SQL & data platform employers"
+    },
+    {
+      "name": "Microsoft (data engineering, UK)",
+      "url": "https://apply.careers.microsoft.com/careers?q=data%20engineer&lc=United%20Kingdom",
+      "group": "SQL & data platform employers"
+    },
+    {
+      "name": "Oracle",
+      "url": "https://careers.oracle.com/en/sites/jobsearch",
+      "group": "SQL & data platform employers"
+    },
+    {
+      "name": "Barclays (data, UK)",
+      "url": "https://search.jobs.barclays/search-jobs/data/United%20Kingdom",
+      "group": "SQL & data platform employers"
+    },
+    {
+      "name": "JPMorganChase (data, UK)",
+      "url": "https://www.jpmorganchase.com/careers?search=data&location=United%20Kingdom",
+      "group": "SQL & data platform employers"
+    },
+    {
+      "name": "Experian",
+      "url": "https://careers.smartrecruiters.com/Experian",
+      "group": "SQL & data platform employers"
     }
   ],
   "recruitee": [
     "nomios"
   ],
-  "workable": [],
+  "workable": [
+    "huggingface"
+  ],
   "pinpoint": [
     "nccgroup"
   ],
@@ -479,6 +620,17 @@
       "data-python",
       "predictive",
       "python-ai-sap"
+    ],
+    "AI & Python employers": [
+      "python-ai-sap",
+      "predictive",
+      "data-python",
+      "sap-ai"
+    ],
+    "SQL & data platform employers": [
+      "sql",
+      "data-python",
+      "power-bi"
     ]
   }
 }
