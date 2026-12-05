@@ -179,6 +179,35 @@ async function careerPages() {
       }
     } catch (e) { errors.push(`smartrecruiters/${b}: ${e.message}`); }
   }
+  for (const b of companies.recruitee || []) {
+    try {
+      const d = await getJson(`https://${b}.recruitee.com/api/offers/`);
+      for (const j of d.offers || []) {
+        if (!UK.test([j.country, j.city, j.location].join(' '))) continue;
+        raw.push({ id: 'rc-' + j.id, source: 'Career page', title: j.title, company: j.company_name || b, location: j.location || j.city, url: j.careers_url, posted: j.published_at || j.created_at, text: strip((j.description || '') + ' ' + (j.requirements || '')), contractType: /contract|freelance|temporary/i.test(j.employment_type_code || '') ? 'contract' : null, careerPage: true }); count++;
+      }
+    } catch (e) { errors.push(`recruitee/${b}: ${e.message}`); }
+  }
+  for (const b of companies.workable || []) {
+    try {
+      const d = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${b}?details=true`);
+      for (const j of d.jobs || []) {
+        if (!(/united kingdom|^gb$/i.test(j.country || '') || UK.test([j.city, j.state].join(' ')))) continue;
+        raw.push({ id: 'wk-' + (j.shortcode || j.id), source: 'Career page', title: j.title, company: d.name || b, location: [j.city, j.country].filter(Boolean).join(', '), url: j.url || j.shortlink, posted: j.published_on || j.created_at, text: strip(j.description || ''), contractType: /contract|temporary/i.test(j.employment_type || '') ? 'contract' : null, careerPage: true }); count++;
+      }
+    } catch (e) { errors.push(`workable/${b}: ${e.message}`); }
+  }
+  for (const b of companies.pinpoint || []) {
+    try {
+      const d = await getJson(`https://${b}.pinpointhq.com/postings.json`);
+      for (const j of d.data || d || []) {
+        const loc = j.location || {};
+        if (!UK.test([loc.name, loc.city, loc.province, loc.country].join(' '))) continue;
+        const text = strip([j.description, j.key_responsibilities, j.skills_knowledge_expertise, j.compensation_visible ? `£${j.compensation_minimum}-£${j.compensation_maximum}` : ''].join(' '));
+        raw.push({ id: 'pp-' + j.id, source: 'Career page', title: j.title, company: b === 'nccgroup' ? 'NCC Group' : b, location: loc.city || loc.name, url: j.url, posted: j.job?.created_at || j.created_at || null, text, contractType: /contract|temporary|fixed/i.test(j.employment_type || '') && !/permanent/i.test(j.employment_type || '') ? 'contract' : null, careerPage: true }); count++;
+      }
+    } catch (e) { errors.push(`pinpoint/${b}: ${e.message}`); }
+  }
   sources.careerPages = { ok: errors.length === 0, count, ...(errors.length ? { error: errors.join('; ') } : {}) };
 }
 
@@ -203,7 +232,7 @@ for (const r of raw) {
   const agency = AGENCY.test(r.company || '');
   fresh.push({
     id: r.id, source: r.source, title: r.title, company: r.company, location: r.location, url: r.url,
-    posted: r.posted ? new Date(r.posted).toISOString() : now,
+    posted: r.posted ? new Date(r.posted).toISOString() : (prevById.get(r.id)?.posted || now), // no date in feed: first time seen
     firstSeen: prevById.get(r.id)?.firstSeen || now,
     categories, salary, agency, licensedSponsor: !agency && isSponsor(r.company),
     snippet: (r.text || '').replace(/\s+/g, ' ').slice(0, 700),
@@ -219,6 +248,6 @@ for (const j of fresh) merged.set(j.id, j);
 const jobs = [...merged.values()].filter((j) => Date.parse(j.posted) > cutoff).sort((a, b) => Date.parse(b.posted) - Date.parse(a.posted)).slice(0, MAX_JOBS);
 
 await fs.mkdir(path.dirname(OUT), { recursive: true });
-await fs.writeFile(OUT, JSON.stringify({ generatedAt: now, rules: RULES, categories: keywords.categories.map(({ id, label, search }) => ({ id, label, search })), careerLinks: companies.careerLinks || [], sources, jobs }));
+await fs.writeFile(OUT, JSON.stringify({ generatedAt: now, rules: RULES, categories: keywords.categories.map(({ id, label, search }) => ({ id, label, search })), careerLinks: companies.careerLinks || [], linkGroups: companies.linkGroups || {}, sources, jobs }));
 await fs.writeFile(STATE, JSON.stringify(state, null, 2));
 console.log(JSON.stringify({ total: jobs.length, newThisRun: fresh.filter((j) => j.firstSeen === now).length, sources }, null, 2));

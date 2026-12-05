@@ -9,7 +9,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=4">
+<script>try{const t=JSON.parse(localStorage.getItem("usj.theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="top">
@@ -18,7 +19,10 @@
       <h1>UK Sponsor Jobs</h1>
       <p class="sub" id="updated">Loading…</p>
     </div>
-    <button class="ghost" id="helpBtn" aria-haspopup="dialog">How it works</button>
+    <div class="top-actions">
+      <button class="ghost" id="themeBtn" title="Switch between automatic, light and dark theme">Theme: Auto</button>
+      <button class="ghost" id="helpBtn" aria-haspopup="dialog">How it works</button>
+    </div>
   </div>
   <div class="wrap">
     <div class="profile" role="radiogroup" aria-label="Salary rules to apply">
@@ -120,6 +124,6 @@
   </article>
 </template>
 
-<script src="app.js?v=4" type="module"></script>
+<script src="app.js?v=5" type="module"></script>
 </body>
 </html>

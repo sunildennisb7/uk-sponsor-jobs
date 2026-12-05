@@ -125,13 +125,24 @@ function renderKwPanel() {
   p.innerHTML = `<div class="kw-box">
     <h2>Search “${esc(term)}” on other job sites</h2>
     <div class="kw-links">${links.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>
-    ${/sap|fin-controls|access-auth/.test(state.cat) && data.careerLinks?.length ? [...new Set(data.careerLinks.map((c) => c.group || 'SAP employers'))].map((g) => `<h2 style="margin-top:12px">${esc(g)}</h2>
-    <div class="kw-links">${data.careerLinks.filter((c) => (c.group || 'SAP employers') === g).map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)} ↗</a>`).join('')}</div>`).join('') + `
-    <p class="hint">Recruiters don’t sponsor you themselves: for any role they advertise, ask who the end employer is and which SOC code that employer would use. These sites can’t be read automatically, so check them here. Paste a role’s title into the filter box above to see its likely SOC code and verdict.</p>` : ''}
+    ${linkGroupsHtml()}
     <label><input type="checkbox" id="withVisa" ${withVisa ? 'checked' : ''}> Add “visa sponsorship” to these searches</label>
     <p class="hint">LinkedIn and Indeed don’t allow automated collection, so they open in a new tab. Paste a role’s title into the filter box above to compare it with similar roles and their verdicts.${isCustom ? ` Custom keywords filter the jobs already collected. To have this keyword <strong>fetched</strong> from Reed and Adzuna every day, <a href="https://github.com/${ghOwner}/${ghRepo}/edit/main/config/keywords.json" target="_blank" rel="noopener">add it to keywords.json on GitHub</a>.` : ''}</p>
   </div>`;
   $('#withVisa').onchange = (e) => { store.set('withVisa', e.target.checked); renderKwPanel(); };
+}
+
+// Employer / recruiter career pages for the selected tab (groups and tabs come from config/companies.json)
+function linkGroupsHtml() {
+  const groups = Object.entries(data.linkGroups || {}).filter(([, tabs]) => tabs.includes(state.cat)).map(([g]) => g);
+  if (!groups.length) return '';
+  const html = groups.map((g) => {
+    const links = (data.careerLinks || []).filter((c) => c.group === g);
+    return links.length ? `<h2 style="margin-top:12px">${esc(g)}</h2>
+    <div class="kw-links">${links.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)} ↗</a>`).join('')}</div>` : '';
+  }).join('');
+  const rec = groups.some((g) => /recruit/i.test(g)) ? 'Recruiters don’t sponsor you themselves: for any role they advertise, ask who the end employer is and which SOC code that employer would use. ' : '';
+  return html + `<p class="hint">${rec}These sites can’t be read automatically, so check them here. Paste a role’s title into the filter box above to see its likely SOC code and verdict.</p>`;
 }
 
 // ---------- Job cards ----------
@@ -229,6 +240,14 @@ document.querySelectorAll('select, .toggles input').forEach((el) => el.addEventL
 let t; $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { renderLimit = 60; render(); }, 150); });
 document.querySelectorAll('.profile button').forEach((b) => b.onclick = () => { state.profile = b.dataset.profile; store.set('profile', state.profile); render(); });
 $('#helpBtn').onclick = () => $('#help').showModal();
+const THEMES = ['auto', 'light', 'dark'];
+function applyTheme(t) {
+  if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  $('#themeBtn').textContent = 'Theme: ' + t[0].toUpperCase() + t.slice(1);
+  store.set('theme', t);
+}
+applyTheme(store.get('theme', 'auto'));
+$('#themeBtn').onclick = () => applyTheme(THEMES[(THEMES.indexOf(store.get('theme', 'auto')) + 1) % 3]);
 
 try {
   const r = await fetch('data/jobs.json?ts=' + Date.now());

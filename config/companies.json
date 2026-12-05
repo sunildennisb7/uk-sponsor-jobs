@@ -1,5 +1,5 @@
 {
-  "_help": "Company career pages read automatically (no key needed): Greenhouse/Lever/Ashby/SmartRecruiters. The id is the name in their careers URL, e.g. boards.greenhouse.io/<id>, jobs.lever.co/<id>, jobs.ashbyhq.com/<id>, careers.smartrecruiters.com/<id>. Only UK roles matching your categories are kept. careerLinks: employers whose sites can't be read automatically (Workday and in-house sites block automated access); they appear as one-tap links in the app's SAP categories, under their 'group' heading.",
+  "_help": "Company career pages read automatically (no key needed): Greenhouse/Lever/Ashby/SmartRecruiters. The id is the name in their careers URL, e.g. boards.greenhouse.io/<id>, jobs.lever.co/<id>, jobs.ashbyhq.com/<id>, careers.smartrecruiters.com/<id>. Only UK roles matching your categories are kept. careerLinks: employers whose sites can't be read automatically (Workday and in-house sites block automated access); they appear as one-tap links in the app's SAP categories, under their 'group' heading. Also read automatically: Recruitee (<id>.recruitee.com), Workable (apply.workable.com/<id>) and Pinpoint (<id>.pinpointhq.com). linkGroups says which app tabs show each group of careerLinks.",
   "greenhouse": [
     "monzo",
     "gocardless",
@@ -13,26 +13,35 @@
     "onapsis",
     "beyondtrust",
     "valtech",
-    "tcs"
+    "tcs",
+    "yubico",
+    "transmitsecurity",
+    "coeo",
+    "kerv"
   ],
   "lever": [
     "palantir",
     "spotify",
-    "saviynt"
+    "saviynt",
+    "jumpcloud"
   ],
   "ashby": [
     "multiverse",
     "synthesia",
     "ramp",
     "thoughtworks",
-    "delinea"
+    "delinea",
+    "1password",
+    "semperis",
+    "sophos"
   ],
   "smartrecruiters": [
     "BoschGroup",
     "Experian",
     "Version1",
     "Endava",
-    "HitachiSolutions"
+    "HitachiSolutions",
+    "TelefonicaTech"
   ],
   "careerLinks": [
     {
@@ -299,6 +308,177 @@
       "name": "Hays",
       "url": "https://www.hays.co.uk/job-search/sap-jobs",
       "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "SailPoint",
+      "url": "https://www.sailpoint.com/company/careers",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Okta",
+      "url": "https://www.okta.com/company/careers/",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "One Identity",
+      "url": "https://www.oneidentity.com/company/careers/",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Omada",
+      "url": "https://omadaidentity.com/company/careers/",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Microsoft (identity, UK)",
+      "url": "https://apply.careers.microsoft.com/careers?q=identity&lc=United%20Kingdom",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Thales (identity)",
+      "url": "https://careers.thalesgroup.com/global/en/search-results?keywords=identity",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Simeio",
+      "url": "https://simeio.com/careers/",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Optiv",
+      "url": "https://www.optiv.com/company/careers",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Intercede (UK)",
+      "url": "https://www.intercede.com/careers/",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Imprivata",
+      "url": "https://www.imprivata.com/company/careers",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Netwrix",
+      "url": "https://netwrix.com/en/careers/",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Bridewell (UK)",
+      "url": "https://www.bridewell.com/careers",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Claranet UK",
+      "url": "https://www.claranet.com/uk/careers/",
+      "group": "Identity & access management employers"
+    },
+    {
+      "name": "Microsoft (Power BI, UK)",
+      "url": "https://apply.careers.microsoft.com/careers?q=Power%20BI&lc=United%20Kingdom",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Avanade (Power BI)",
+      "url": "https://accenture.wd103.myworkdayjobs.com/AvanadeCareers?q=Power%20BI",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Telef\u00f3nica Tech UK (formerly Adatis)",
+      "url": "https://telefonicatech.uk/about-us/careers/",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Advancing Analytics",
+      "url": "https://careers.advancinganalytics.co.uk/",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Simpson Associates",
+      "url": "https://www.simpson-associates.co.uk/careers/",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Dufrain",
+      "url": "https://www.dufrain.co.uk/about/careers/",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Synapx",
+      "url": "https://www.synapx.com/about/careers",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Methods",
+      "url": "https://www.methods.co.uk/careers",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Agile Solutions",
+      "url": "https://www.agilesolutions.co.uk/careers/",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Data Reply UK",
+      "url": "https://www.reply.com/data-reply/en",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Kainos",
+      "url": "https://careers.kainos.com/gb/en",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Kubrick",
+      "url": "https://www.kubrickgroup.com/",
+      "group": "Power BI & data consultancies"
+    },
+    {
+      "name": "Phoenix Software",
+      "url": "https://www.phoenixs.co.uk/careers/",
+      "group": "Power BI & data consultancies"
     }
-  ]
+  ],
+  "recruitee": [
+    "nomios"
+  ],
+  "workable": [],
+  "pinpoint": [
+    "nccgroup"
+  ],
+  "linkGroups": {
+    "SAP GRC & security specialists": [
+      "sap-grc",
+      "sap-security",
+      "fin-controls",
+      "access-auth"
+    ],
+    "SAP consultancies & employers": [
+      "sap-grc",
+      "sap-security",
+      "fin-controls",
+      "sap-ai",
+      "sap-other"
+    ],
+    "SAP specialist recruiters": [
+      "sap-grc",
+      "sap-security",
+      "fin-controls",
+      "sap-ai",
+      "sap-other"
+    ],
+    "Identity & access management employers": [
+      "iam",
+      "access-auth",
+      "sap-security"
+    ],
+    "Power BI & data consultancies": [
+      "power-bi",
+      "sql",
+      "data-python",
+      "predictive",
+      "python-ai-sap"
+    ]
+  }
 }
