@@ -125,9 +125,9 @@ function renderKwPanel() {
   p.innerHTML = `<div class="kw-box">
     <h2>Search “${esc(term)}” on other job sites</h2>
     <div class="kw-links">${links.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>
-    ${/sap|fin-controls/.test(state.cat) && data.careerLinks?.length ? `<h2 style="margin-top:12px">SAP employers’ own career pages</h2>
-    <div class="kw-links">${data.careerLinks.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)} ↗</a>`).join('')}</div>
-    <p class="hint">These sites block automated reading, so check them here. Paste a role’s title into the filter box above to see its likely SOC code and verdict.</p>` : ''}
+    ${/sap|fin-controls|access-auth/.test(state.cat) && data.careerLinks?.length ? [...new Set(data.careerLinks.map((c) => c.group || 'SAP employers'))].map((g) => `<h2 style="margin-top:12px">${esc(g)}</h2>
+    <div class="kw-links">${data.careerLinks.filter((c) => (c.group || 'SAP employers') === g).map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)} ↗</a>`).join('')}</div>`).join('') + `
+    <p class="hint">These employers’ sites can’t be read automatically, so check them here. Paste a role’s title into the filter box above to see its likely SOC code and verdict.</p>` : ''}
     <label><input type="checkbox" id="withVisa" ${withVisa ? 'checked' : ''}> Add “visa sponsorship” to these searches</label>
     <p class="hint">LinkedIn and Indeed don’t allow automated collection, so they open in a new tab. Paste a role’s title into the filter box above to compare it with similar roles and their verdicts.${isCustom ? ` Custom keywords filter the jobs already collected. To have this keyword <strong>fetched</strong> from Reed and Adzuna every day, <a href="https://github.com/${ghOwner}/${ghRepo}/edit/main/config/keywords.json" target="_blank" rel="noopener">add it to keywords.json on GitHub</a>.` : ''}</p>
   </div>`;
