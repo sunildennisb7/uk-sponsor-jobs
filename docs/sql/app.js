@@ -1,4 +1,4 @@
-import { buildSQL, TASKS, CONCEPTS, TOPIC_LABELS, TABLE_NOTES, JD_KEYWORDS, DIALECTS } from './practice-db.js?v=1';
+import { buildSQL, TASKS, CONCEPTS, TOPIC_LABELS, TABLE_NOTES, JD_KEYWORDS, DIALECTS } from './practice-db.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

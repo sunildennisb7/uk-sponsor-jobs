@@ -265,6 +265,7 @@ export const JD_KEYWORDS = [
   [/performance|tuning|optimi[sz]|index|large (data|volume)|big data|partition/i, { performance: 3 }],
   [/\betl\b|\belt\b|pipeline|warehouse|stored procedure|data engineer|ingest|load|dbt|merge|upsert/i, { dml: 3 }],
   [/\bsap\b|s\/?4 ?hana|\bhana\b|abap|\bbw\b|datasphere/i, { sap: 3 }],
+  [/data scien|data analy|analyst|\bdata\b|generative ai|\bai\b|\bllm|cloud|aws|azure|gcp|databricks/i, { basics: 1, joins: 1, aggregation: 1, window: 1 }],
   [/python|pandas|jupyter|notebook|scikit|machine learning|\bml\b|predictive/i, { python: 3 }],
 ];
 export const DIALECTS = [
