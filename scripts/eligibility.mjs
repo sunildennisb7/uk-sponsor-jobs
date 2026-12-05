@@ -57,6 +57,8 @@ const TITLE_RULES = [
   { re: T('cyber|information security|infosec|security (engineer|analyst|architect|consultant|specialist|manager)|soc analyst'), soc: '2135', alt: '2139', why: 'Cyber/information security title' },
   { re: T('(access|user|account) (provisioning|administrator|admin)|access (control )?analyst|joiner|leaver'), soc: '2135', alt: '3131', why: 'Access administration: graduate-level governance work fits 2135; purely operational provisioning may be coded RQF 3–5' },
   { re: T('treasury|product control|financial control|finance control'), soc: '2422', alt: '2431', why: 'Finance/product control analysts fit Finance and investment analysts (2422)' },
+  { re: T('finance business partner|fp&a|financial planning|anaplan|planning analyst|commercial finance'), soc: '2422', alt: '2421', why: 'Finance business partnering / FP&A fits Finance and investment analysts (2422)' },
+  { re: T('payroll|accounts payable|accounts receivable|purchase ledger|sales ledger|bookkeep|credit control'), soc: '4122', alt: '3534', why: 'Payroll / ledger / credit control roles are coded RQF 3–5 (4122) unless they are genuinely management-level (3534)' },
   { re: T('(accounting|accounts|finance) manager|revenue accounting'), soc: '3534', alt: '2421', why: 'Accounting/finance managers: Financial accounts managers (3534) or Chartered accountants (2421)' },
   { re: T('(it|technology|sox|internal|controls?) audit|auditor'), soc: '2421', alt: '2439', why: 'Audit roles: accountants/auditors (2421) or business professionals n.e.c. (2439)' },
   { re: T('(risk|controls?|compliance|sox|itgc).*(analyst|consultant|manager|specialist|lead|tester)|(analyst|consultant|manager).*(risk|controls?|compliance)'), soc: '2431', alt: '2439', why: 'Risk & controls roles are often coded as consultants/business analysts (2431) or business professionals n.e.c. (2439)' },
@@ -69,9 +71,10 @@ const TITLE_RULES = [
   { re: T('(power ?bi|\\bbi\\b|business intelligence|tableau|qlik) (developer|engineer|architect|consultant)'), soc: '2134', alt: '3544', why: 'BI developers build software/data models (2134). If duties are mainly reporting, an employer may code it as Data analyst (3544, not eligible)' },
   { re: T('developer|programmer|software engineer|abap|full ?stack|back ?end|front ?end|python engineer|\\bsre\\b'), soc: '2134', why: 'Software development title' },
   { re: T('predictive|analytics (lead|manager|consultant|scientist)|head of analytics'), soc: '2433', alt: '2133', why: 'Predictive/advanced analytics leadership fits statisticians/data scientists (2433)' },
-  { re: T('(data|bi|business intelligence|reporting|\\bmi\\b|insight|power ?bi|analytics|product) analyst|data analysis'), soc: '3544', alt: '2433', why: 'Data analyst roles are coded 3544 (RQF 3–5: not eligible for new applicants). Only if duties are graduate-level statistics/data science might an employer use 2433' },
+  { re: T('(data|bi|business intelligence|reporting|\\bmi\\b|insight|power ?bi|analytics|product|data quality|automation) analyst|data analysis|reporting (expert|specialist)|dashboard (designer|developer)|power ?bi (specialist|expert|lead)'), soc: '3544', alt: '2433', why: 'Data analyst roles are coded 3544 (RQF 3–5: not eligible for new applicants). Only if duties are graduate-level statistics/data science might an employer use 2433' },
   { re: T('(it|systems?|sap|erp|technical|functional|crm|solution|digital) (business )?analyst|business systems'), soc: '2133', why: 'IT/systems business analyst (2133)' },
   { re: T('business analyst|management consultant|strategy consultant|transformation'), soc: '2431', alt: '2133', why: 'Business analyst (non-IT) / management consultant' },
+  { re: T('(data|ai|automation|analytics|digital) (lead|manager)|head of (ai|automation)'), soc: '2133', alt: '2132', why: 'Data/AI leadership roles are usually coded as IT architects/designers (2133) or IT managers (2132)' },
   { re: T('devops|cloud|platform engineer|infrastructure engineer|sap basis|basis (consultant|administrator)'), soc: '2139', alt: '2137', why: 'DevOps/cloud/infrastructure is listed under 2139' },
   { re: T('network'), soc: '2137', why: 'Network professional' },
   { re: T('(it|technology|sap|erp|systems|engineering|data) manager|manager.*(sap|erp|systems)'), soc: '2132', alt: '2131', why: 'IT manager title' },
@@ -121,7 +124,7 @@ export function parseSalaryFromText(text) {
 
 // ---------- Ad signals ----------
 const POS = /visa sponsorship (is |can be |will be )?(available|offered|provided|considered|supported)|sponsorship (is |can be |will be )?(available|offered|provided|considered)|(we|can|will|able to|happy to|open to) (offer |provide |consider )?(visa )?sponsor(ing|ship)?\b|skilled worker (visa )?sponsorship|certificate of sponsorship|sponsorship opportunit|offer(s|ing)? (visa )?sponsorship/i;
-const NEG = /(no|not|unable to|cannot|can['’]?t|do not|don['’]?t|won['’]?t|will not|are not able to|is not able to)\s+(currently\s+)?(offer|provide|support|consider)?\s*(any\s+)?(visa\s+)?sponsor|sponsorship (is )?(not|unavailable)|without (the need for |requiring )?(visa |any )?sponsorship|no visa sponsorship|must (already )?have (the |a |full |existing |valid |unrestricted )*right to work|only (consider )?(applicants|candidates) (who|with)[^.]{0,40}right to work|not (be )?able to sponsor/i;
+const NEG = /(no|not|unable to|cannot|can['’]?t|do not|don['’]?t|won['’]?t|will not|are not able to|is not able to)\s+(currently\s+)?(offer|provide|support|consider)?\s*(any\s+)?(visa\s+)?sponsor|sponsorship (is )?(not|unavailable)|without (the need for |requiring |any )?(visa |any |employer |company )?sponsorship|sponsorship (is )?(not available|unavailable|not offered)|not (in a position|able) to (offer|provide) (visa )?sponsorship|(applicants|candidates) (must|will need to) (have|hold|possess)[^.]{0,60}(right|authori[sz]ation) to work|no visa sponsorship|must (already )?have (the |a |full |existing |valid |unrestricted )*right to work|only (consider )?(applicants|candidates) (who|with)[^.]{0,40}right to work|not (be )?able to sponsor/i;
 const CLEARANCE = /\b(sc|dv|security|nppv|bpss\s*&\s*sc)\s*(cleared|clearance|clear)\b|eligible (for|to obtain) (sc|security) clearance|british (citizen|national)s? only/i;
 const CONTRACT = /\b(inside|outside) ir35\b|day rate|umbrella company|per day\b|\bp\/d\b/i;
 
@@ -156,9 +159,10 @@ function salaryVerdict(code, salary, profile) {
 
 export function assess({ title, text, salary, contractType }) {
   const sig = adSignals(text);
-  const isContract = contractType === 'contract' || salary?.period === 'day' || CONTRACT.test(title + ' ' + text.slice(0, 1500));
+  const isContract = salary?.period === 'day' || CONTRACT.test(title + ' ' + text.slice(0, 3000));
+  const fixedTerm = !isContract && (contractType === 'contract' || contractType === 'temporary' || /fixed[- ]term|\bftc\b|\b\d{1,2}[- ]month contract/i.test(title + ' ' + text.slice(0, 2000)));
   const cls = classifySoc(title, text);
-  const out = { ...sig, contract: isContract, soc: null, socTitle: null, alt: null, why: null, confidence: null, standard: null, newEntrant: null };
+  const out = { ...sig, contract: isContract, fixedTerm, soc: null, socTitle: null, alt: null, why: null, confidence: null, standard: null, newEntrant: null };
 
   if (!cls) {
     const v = { status: 'unknown-occupation', text: 'Couldn\'t match this title to an occupation code. Ask the employer which SOC 2020 code they would put on the Certificate of Sponsorship, then check it against Table 1.' };

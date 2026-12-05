@@ -172,6 +172,7 @@ function card(j) {
   if (j.agency) sig.push(['', 'Recruiter: ask who the end employer is']);
   if (j.clearance) sig.push(['warn', 'Security clearance / nationality requirement']);
   if (j.contract) sig.push(['warn', 'Day-rate / IR35 contract']);
+  if (j.fixedTerm) sig.push(['', 'Fixed-term: sponsorable if it’s PAYE employment']);
   el.querySelector('.signals').innerHTML = sig.map(([c, t]) => `<span class="sig ${c}">${esc(t)}</span>`).join('');
   el.querySelector('.snippet').textContent = j.snippet;
 

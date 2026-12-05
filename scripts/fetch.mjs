@@ -75,28 +75,40 @@ async function reed() {
   if (!key) return (sources.reed = { ok: false, error: 'No REED_API_KEY secret set' });
   const auth = { Authorization: 'Basic ' + Buffer.from(key + ':').toString('base64') };
   const known = new Set(prev.jobs.filter((j) => j.source === 'Reed').map((j) => j.id));
+  const skip = new Set(state.reedSkip || []); // irrelevant jobs already looked at
+  const terms = {};
   let count = 0, details = 0;
-  for (const c of cats) for (const term of c.search) {
-    try {
-      const d = await getJson(`https://www.reed.co.uk/api/1.0/search?keywords=${encodeURIComponent(term)}&locationName=United%20Kingdom&resultsToTake=100`, { headers: auth });
-      for (const j of d.results || []) {
-        const id = 'reed-' + j.jobId;
-        if (known.has(id)) { count++; continue; } // already assessed with the full description; kept from the previous run
-        const [dd, mm, yy] = (j.date || '').split('/');
-        let desc = j.jobDescription || '';
-        let contractType = null;
-        if (details < 150) {
-          try { const full = await getJson(`https://www.reed.co.uk/api/1.0/jobs/${j.jobId}`, { headers: auth }); desc = full.jobDescription || desc; contractType = full.contractType?.toLowerCase() || null; details++; known.add(id); } catch {}
+  for (const c of cats) {
+    // the category's terms, plus one search for ads that mention sponsorship
+    for (const term of [...c.search, `${c.search[0]} sponsorship`]) {
+      try {
+        const d = await getJson(`https://www.reed.co.uk/api/1.0/search?keywords=${encodeURIComponent(term)}&locationName=United%20Kingdom&resultsToTake=100`, { headers: auth });
+        terms[term] = (d.results || []).length;
+        for (const j of d.results || []) {
+          const id = 'reed-' + j.jobId;
+          if (known.has(id) || skip.has(id)) { count++; continue; } // kept from the previous run, or not relevant
+          known.add(id);
+          // only fetch the full ad if the title/preview is relevant to a category
+          if (!categorise(j.jobTitle || '', strip(j.jobDescription || ''), false).length) { skip.add(id); continue; }
+          const [dd, mm, yy] = (j.date || '').split('/');
+          let desc = j.jobDescription || '', contractType = null;
+          if (details < 600) {
+            try { const full = await getJson(`https://www.reed.co.uk/api/1.0/jobs/${j.jobId}`, { headers: auth }); desc = full.jobDescription || desc; contractType = full.contractType?.toLowerCase() || null; details++; } catch {}
+            await sleep(150);
+          }
+          const per = (v) => (v < 100 ? 'hour' : v < 1500 ? 'day' : 'year');
+          const mult = (v) => (v < 100 ? 1950 : 1);
+          raw.push({ id, source: 'Reed', title: j.jobTitle, company: j.employerName, location: j.locationName, url: j.jobUrl,
+            posted: yy ? `${yy}-${mm}-${dd}` : null, text: strip(desc), contractType,
+            salary: j.minimumSalary ? { min: j.minimumSalary * mult(j.minimumSalary), max: (j.maximumSalary || j.minimumSalary) * mult(j.minimumSalary), period: per(j.minimumSalary) } : null });
+          count++;
         }
-        raw.push({ id, source: 'Reed', title: j.jobTitle, company: j.employerName, location: j.locationName, url: j.jobUrl,
-          posted: yy ? `${yy}-${mm}-${dd}` : null, text: strip(desc), contractType, searchCat: c.id,
-          salary: j.minimumSalary ? { min: j.minimumSalary, max: j.maximumSalary || j.minimumSalary, period: j.minimumSalary < 1500 ? 'day' : 'year' } : null });
-        count++;
-      }
-    } catch (e) { sources.reed = { ok: false, error: `${term}: ${e.message}` }; }
-    await sleep(400);
+      } catch (e) { sources.reed = { ok: false, error: `${term}: ${e.message}` }; }
+      await sleep(400);
+    }
   }
-  sources.reed ??= { ok: true, count, details };
+  state.reedSkip = [...skip].slice(-8000);
+  sources.reed ??= { ok: true, count, details, terms };
 }
 
 async function adzuna() {
@@ -112,7 +124,7 @@ async function adzuna() {
       const d = await getJson(`https://api.adzuna.com/v1/api/jobs/gb/search/1?app_id=${id}&app_key=${key}&results_per_page=50&max_days_old=7&sort_by=date&what=${encodeURIComponent(term)}&content-type=application/json`);
       for (const j of d.results || []) {
         raw.push({ id: 'adz-' + j.id, source: 'Adzuna', title: strip(j.title), company: j.company?.display_name || '', location: j.location?.display_name || '', url: j.redirect_url,
-          posted: j.created, text: strip(j.description), contractType: j.contract_type || null, searchCat: c.id,
+          posted: j.created, text: strip(j.description), contractType: j.contract_type || null,
           salary: j.salary_min ? { min: j.salary_min, max: j.salary_max || j.salary_min, period: 'year', estimated: String(j.salary_is_predicted) === '1' } : null });
         count++;
       }
