@@ -1,0 +1,37 @@
+name: Refresh jobs
+on:
+  schedule:
+    - cron: "5 */3 * * *"   # every 3 hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["config/**", "scripts/**"]
+permissions:
+  contents: write
+concurrency:
+  group: refresh-jobs
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch and assess jobs
+        env:
+          REED_API_KEY: ${{ secrets.REED_API_KEY }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          FORCE_ADZUNA: ${{ github.event_name == 'push' && '1' || '' }}
+        run: node scripts/fetch.mjs
+      - name: Commit data
+        run: |
+          git config user.name "jobs-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh jobs $(date -u +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

@@ -1,0 +1,28 @@
+name: Daily digest
+on:
+  schedule:
+    - cron: "0 7 * * *"     # 07:00 UTC every day
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build digest
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: node scripts/digest.mjs
+      - name: Post digest issue (GitHub emails it to you)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$(cat digest-count.txt)" = "0" ] && { echo "Nothing new today"; exit 0; }
+          gh label create digest --color 1668a8 --description "Daily job digest" --force
+          for n in $(gh issue list --label digest --state open --json number -q '.[].number'); do gh issue close "$n" --reason completed; done
+          gh issue create --label digest --title "Sponsor-eligible roles $(date -u +'%a %d %b %Y') ($(cat digest-count.txt) new)" --body-file digest.md

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UK Sponsor Jobs</title>
+<meta name="description" content="Recent UK jobs with a role-level Skilled Worker eligibility check">
+<meta name="theme-color" content="#0f3d5e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <h1>UK Sponsor Jobs</h1>
+      <p class="sub" id="updated">Loading…</p>
+    </div>
+    <button class="ghost" id="helpBtn" aria-haspopup="dialog">How it works</button>
+  </div>
+  <div class="wrap">
+    <div class="profile" role="radiogroup" aria-label="Salary rules to apply">
+      <span class="lbl">Salary rules</span>
+      <button role="radio" data-profile="both">Both</button>
+      <button role="radio" data-profile="standard">Experienced</button>
+      <button role="radio" data-profile="newEntrant">New entrant</button>
+    </div>
+  </div>
+</header>
+
+<nav class="cats wrap" id="cats" aria-label="Job categories"></nav>
+
+<section class="wrap toolbar">
+  <input type="search" id="q" placeholder="Filter by title, company, place…" aria-label="Filter jobs">
+  <div class="selects">
+    <label>Role verdict
+      <select id="fVerdict">
+        <option value="ok">Sponsorable (eligible / if paid enough / salary not stated)</option>
+        <option value="eligible">Eligible only</option>
+        <option value="bad">Not eligible</option>
+        <option value="all">Show everything</option>
+      </select>
+    </label>
+    <label>Sponsorship
+      <select id="fSponsor">
+        <option value="likely">Ad offers it, licensed sponsor, or recruiter</option>
+        <option value="ad">Ad explicitly offers sponsorship</option>
+        <option value="notno">Anything except “no sponsorship”</option>
+        <option value="all">Show everything</option>
+      </select>
+    </label>
+    <label>Posted
+      <select id="fAge">
+        <option value="1">Last 24 hours</option>
+        <option value="3">Last 3 days</option>
+        <option value="7" selected>Last 7 days</option>
+        <option value="30">Last 30 days</option>
+      </select>
+    </label>
+  </div>
+  <div class="toggles">
+    <label><input type="checkbox" id="fNew"> New since last visit</label>
+    <label><input type="checkbox" id="fSaved"> Saved</label>
+    <label><input type="checkbox" id="fNoContract" checked> Hide day-rate contracts</label>
+    <label><input type="checkbox" id="fNoClear"> Hide security-clearance roles</label>
+  </div>
+</section>
+
+<section class="wrap" id="kwPanel" hidden></section>
+
+<main class="wrap">
+  <p class="count" id="count"></p>
+  <div id="list" class="list"></div>
+</main>
+
+<footer class="wrap foot">
+  <p>Verdicts follow the Immigration Rules, Appendix Skilled Occupations (<span id="rulesDate"></span>). They show how the <em>role</em> is likely to be coded. The employer picks the final SOC code, so always confirm it with them. This is guidance, not legal advice.</p>
+  <p id="sources"></p>
+</footer>
+
+<dialog id="help">
+  <form method="dialog">
+    <h2>How the verdict works</h2>
+    <p>Each job gets a <strong>role-level</strong> check. It answers one question: can this role, at this salary, be sponsored on a Skilled Worker visa?</p>
+    <ol>
+      <li><strong>Occupation code.</strong> The job title (and description) is matched to the most likely SOC 2020 code, with an alternative where employers differ. Since 22 July 2025 only graduate-level (RQF 6+) codes are eligible for new applicants. For example, <em>Data analyst (3544)</em> and <em>IT support technician (3132)</em> are not.</li>
+      <li><strong>Salary.</strong> <em>Experienced</em> means at least £41,700 and the occupation’s going rate, whichever is higher. <em>New entrant</em> (under 26, recent graduate, or switching from a Student/Graduate visa) means at least 70% of the going rate and never below £33,400.</li>
+      <li><strong>Contract type.</strong> Day-rate or IR35 contracts generally can’t be sponsored. Sponsorship needs direct PAYE employment.</li>
+    </ol>
+    <p><strong>Verdicts:</strong> <span class="v v-eligible">Eligible</span> <span class="v v-borderline">If paid enough</span> <span class="v v-salary-unknown">Salary not stated</span> <span class="v v-salary-short">Salary too low</span> <span class="v v-occupation-ineligible">Occupation not eligible</span></p>
+    <p><strong>Sponsorship signal</strong> only decides which jobs are shown: the ad mentions sponsorship, the employer appears on the UKVI register, or the ad is from a recruiter. You said you’ll check the employer yourself, so the verdict above never depends on it.</p>
+    <p>Jobs come from Reed, Adzuna and company career pages, and refresh several times a day. LinkedIn and Indeed don’t allow automated collection, so each category has one-tap search links to them instead.</p>
+    <button class="primary">Got it</button>
+  </form>
+</dialog>
+
+<template id="tplJob">
+  <article class="job">
+    <div class="job-head">
+      <div>
+        <h3><a class="title" target="_blank" rel="noopener"></a></h3>
+        <p class="meta"></p>
+      </div>
+      <button class="star" aria-label="Save job">☆</button>
+    </div>
+    <div class="verdicts"></div>
+    <div class="soc"></div>
+    <details class="why">
+      <summary>Why, and what to ask the employer</summary>
+      <div class="why-body"></div>
+    </details>
+    <div class="signals"></div>
+    <p class="snippet"></p>
+    <div class="actions">
+      <a class="primary open" target="_blank" rel="noopener">Open job</a>
+      <button class="ghost copy">Copy question for employer</button>
+    </div>
+  </article>
+</template>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>

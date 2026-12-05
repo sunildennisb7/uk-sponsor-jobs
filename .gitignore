@@ -1,0 +1,4 @@
+node_modules/
+digest.md
+digest-count.txt
+.DS_Store
