@@ -224,6 +224,81 @@
       "name": "GSK",
       "url": "https://gsk.wd5.myworkdayjobs.com/GSKCareers?q=SAP",
       "group": "SAP consultancies & employers"
+    },
+    {
+      "name": "Eursap",
+      "url": "https://eursap.eu/jobs",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Whitehall Resources",
+      "url": "https://www.whitehallresources.com/jobs/",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "DSR Global",
+      "url": "https://www.dsr-global.com/job-search",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Inoltra",
+      "url": "https://www.inoltra.co/jobs",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "ASAP Staffing",
+      "url": "https://www.asapstaffing.co.uk/",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "SAPtech Europe",
+      "url": "https://saptecheurope.com/",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Focus Cloud Group (Focus on SAP)",
+      "url": "https://www.focuscloudgroup.org/jobs/",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Next Ventures",
+      "url": "https://next-ventures.com/jobs/",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Hanson Regan",
+      "url": "https://hansonregan.com/",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Square One Resources",
+      "url": "https://www.squareoneresources.com/jobs",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Elix Recruitment Solutions",
+      "url": "https://www.elix-solutions.com/",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Washington Frank",
+      "url": "https://www.washingtonfrank.com/",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Huxley",
+      "url": "https://www.huxley.com/en-gb/jobs/?search=SAP",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Harvey Nash",
+      "url": "https://www.harveynash.co.uk/jobs?keywords=SAP",
+      "group": "SAP specialist recruiters"
+    },
+    {
+      "name": "Hays",
+      "url": "https://www.hays.co.uk/job-search/sap-jobs",
+      "group": "SAP specialist recruiters"
     }
   ]
 }

@@ -65,7 +65,7 @@ async function loadSponsors() {
 }
 // 'yes' = exact name on the register; 'likely' = register has a name that starts with this name (e.g. "Monzo" -> "Monzo Bank Ltd")
 const isSponsor = (company) => { const k = norm(company); return !k ? false : sponsorSet.has(k) ? 'yes' : sponsorPrefix.has(k) ? 'likely' : false; };
-const AGENCY = /recruit|resourcing|staffing|talent|personnel|\bsearch\b|headhunt|hays|harvey nash|robert half|michael page|page (group|personnel)|randstad|adecco|reed specialist|spectrum it|la fosse|nigel frank|jefferson frank|tenth revolution|experis|oliver bernard|hamilton barnes|explore group|hunter selection|opus|trust in sap|sap people|conexus|ignite digital|\bsalt\b|square one|computer futures|progressive|venquis|eden scott|lorien|nicholson|understanding recruitment|intec select|in technology|akkodis|modis|sthree|gibbs|cpl|ventula|xcede|annapurna/i;
+const AGENCY = /recruit|resourcing|staffing|talent|personnel|\bsearch\b|headhunt|hays|harvey nash|robert half|michael page|page (group|personnel)|randstad|adecco|reed specialist|spectrum it|la fosse|nigel frank|jefferson frank|tenth revolution|experis|oliver bernard|hamilton barnes|explore group|hunter selection|opus|trust in sap|sap people|conexus|ignite digital|\bsalt\b|square one|computer futures|progressive|venquis|eden scott|lorien|nicholson|understanding recruitment|intec select|in technology|akkodis|modis|sthree|gibbs|cpl|ventula|xcede|annapurna|eursap|whitehall resources|dsr global|inoltra|asap staffing|saptech|focus cloud|focus on sap|next ventures|hanson regan|elix|washington frank|huxley|revorec/i;
 
 // ---------- Sources ----------
 const raw = [];
