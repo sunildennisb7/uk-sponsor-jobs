@@ -1,7 +1,7 @@
 name: Refresh jobs
 on:
   schedule:
-    - cron: "5 */3 * * *"   # every 3 hours
+    - cron: "41 */2 * * *"  # every 2 hours, off the top of the hour (GitHub skips busy slots)
   workflow_dispatch:
   push:
     branches: [main]

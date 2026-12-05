@@ -31,7 +31,7 @@ Add keys under **Settings → Secrets and variables → Actions → New reposito
 Edit `config/keywords.json` on GitHub to change what is fetched. Saving it triggers a refresh. Keywords added in the app (“+ Add keyword”) filter the collected jobs on that device straight away.
 
 ## Schedule
-- Jobs refresh every 3 hours (Adzuna twice a day, to stay within its free quota).
-- At 07:00 UTC a **daily digest** issue is posted. GitHub emails it to you. Check *Settings → Notifications* on GitHub if it doesn't arrive.
+- Jobs refresh every 2 hours (Adzuna twice a day, to stay within its free quota).
+- At about 06:30 UTC a **daily digest** issue is posted. GitHub emails it to you. Check *Settings → Notifications* on GitHub if it doesn't arrive.
 
 Guidance only, not legal advice. The employer chooses the SOC code, so confirm it with them.
