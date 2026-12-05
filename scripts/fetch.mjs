@@ -224,6 +224,7 @@ for (const r of raw) {
   if (!r.title) continue;
   const categories = categorise(r.title, r.text || '', r.careerPage);
   if (!categories.length) continue; // search hit, but nothing relevant in the title/description
+  r.company = (companies.displayNames || {})[String(r.company || '').trim()] || String(r.company || '').trim();
   const dupe = norm(r.title) + '|' + norm(r.company);
   if (seenKey.has(r.id) || seenKey.has(dupe)) continue;
   seenKey.add(r.id); seenKey.add(dupe);

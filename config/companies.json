@@ -632,5 +632,22 @@
       "data-python",
       "power-bi"
     ]
+  },
+  "displayNames": {
+    "Openai": "OpenAI",
+    "Clickhouse": "ClickHouse",
+    "1password": "1Password",
+    "Careers at Tide": "Tide",
+    "Yubico Inc.": "Yubico",
+    "Elevenlabs": "ElevenLabs",
+    "Polyai": "PolyAI",
+    "Scaleai": "Scale AI",
+    "Montecarlodata": "Monte Carlo",
+    "Oaknorth": "OakNorth",
+    "Truelayer": "TrueLayer",
+    "Isomorphiclabs": "Isomorphic Labs",
+    "Mongodb": "MongoDB",
+    "Cockroachlabs": "Cockroach Labs",
+    "Deliveroo": "Deliveroo"
   }
 }

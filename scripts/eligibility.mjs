@@ -92,8 +92,12 @@ const DESC_RULES = [
   { re: T('python|machine learning|software'), soc: '2134', alt: '2433', why: 'Duties describe programming/ML' },
 ];
 
+// Clearly non-technical titles: don't guess an IT code from words in the description
+const NON_TECH = T('account (manager|executive|director)|\\bsales\\b|business development|marketing|recruit(er|ment)|talent acquisition|customer success|partnerships?|\\bpr\\b|communications|office manager|executive assistant|legal counsel|paralegal');
+
 export function classifySoc(title, text) {
   for (const r of TITLE_RULES) if (r.re.test(title)) return { ...pick(r), confidence: r.alt ? 'medium' : 'high', basis: 'title' };
+  if (NON_TECH.test(title)) return null;
   for (const r of DESC_RULES) if (r.re.test(text)) return { ...pick(r), confidence: 'low', basis: 'description' };
   return null;
 }
@@ -165,7 +169,7 @@ export function assess({ title, text, salary, contractType }) {
   const out = { ...sig, contract: isContract, fixedTerm, soc: null, socTitle: null, alt: null, why: null, confidence: null, standard: null, newEntrant: null };
 
   if (!cls) {
-    const v = { status: 'unknown-occupation', text: 'Couldn\'t match this title to an occupation code. Ask the employer which SOC 2020 code they would put on the Certificate of Sponsorship, then check it against Table 1.' };
+    const v = { status: 'unknown-occupation', text: (NON_TECH.test(title) ? 'This looks like a sales/marketing/business role rather than one of your target occupations. ' : '') + 'Couldn\'t match this title to an occupation code. Ask the employer which SOC 2020 code they would put on the Certificate of Sponsorship, then check it against Table 1.' };
     out.standard = v; out.newEntrant = v;
     return out;
   }
