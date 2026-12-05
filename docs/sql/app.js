@@ -1,4 +1,4 @@
-import { buildSQL, TASKS, CONCEPTS, TOPIC_LABELS, TABLE_NOTES, JD_KEYWORDS, DIALECTS } from './practice-db.js?v=2';
+import { buildSQL, TASKS, CONCEPTS, TOPIC_LABELS, TABLE_NOTES, JD_KEYWORDS, DIALECTS } from './practice-db.js?v=5';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -270,8 +270,11 @@ const TIPS = {
   joins: 'Be crisp on join types and the anti-join (LEFT JOIN … IS NULL / NOT EXISTS), and on why a join can multiply rows.',
   aggregation: 'Know GROUP BY/HAVING cold, COUNT(*) vs COUNT(col), and conditional aggregation with SUM(CASE …).',
 };
+// a description must look like a data/tech role before we build a SQL plan (stops e.g. 'stock control' in a chef ad matching)
+const TECH_ROLE = /\bsql\b|quer(y|ies)|database|\bdata\b|analy[st]|reporting|python|power ?bi|tableau|\bsap\b|s\/?4 ?hana|\betl\b|warehouse|dashboard|software|developer|engineer|\bgrc\b|\bsox\b|itgc|audit|identity|access (control|management)|\biam\b|cyber|security analyst|\bbi\b/i;
 function analyse(text) {
   const score = {}; const hits = new Set();
+  if (!TECH_ROLE.test(text)) return { none: true, score, hits: [], tasks: [], concepts: [], topTopics: [], dialects: [] };
   for (const [re, w] of JD_KEYWORDS) {
     const g = new RegExp(re.source, 'gi');
     const m = text.match(g);
@@ -281,11 +284,19 @@ function analyse(text) {
   const senior = /\b(senior|lead|principal|manager|head of|architect|staff)\b/i.test(text);
   const junior = /\b(junior|graduate|entry[- ]level|trainee|apprentice|intern)\b/i.test(text);
   const wantLevel = senior ? 3 : junior ? 1 : 2;
-  const rel = (topics) => topics.reduce((a, t) => a + (score[t] || 0), 0);
-  const tasks = TASKS.map((t) => ({ t, r: rel(t.topics) - Math.abs(t.level - wantLevel) * 1.5 })).sort((a, b) => b.r - a.r).slice(0, 12).map((x) => x.t);
+  // a task's relevance is led by its strongest matching topic, so many weak topics don't outrank one strong one
+  const rel = (topics) => { const v = topics.map((t) => score[t] || 0).sort((x, y) => y - x); return v[0] + 0.35 * v.slice(1).reduce((a, b) => a + b, 0); };
+  const relC = (topics) => topics.reduce((a, t) => a + (score[t] || 0), 0);
+  const ranked = TASKS.map((t) => ({ t, r: rel(t.topics) - Math.abs(t.level - wantLevel) * 1.5 + (score[t.topics[0]] || 0) * 0.05 + (t.kw && t.kw.test(text) ? 5 : 0) })).sort((a, b) => b.r - a.r).map((x) => x.t);
+  // cover every skill the ad stresses: the best task for each top topic first, then fill by overall relevance
+  const focus = Object.entries(score).filter(([t]) => t !== 'basics').sort((a, b) => b[1] - a[1]).filter(([, v], i, arr) => v > 1 && v >= arr[0][1] * 0.4).slice(0, 6).map(([t]) => t);
+  const tasks = [];
+  for (const topic of focus) for (const t of ranked.filter((x) => x.topics.includes(topic) && !tasks.includes(x)).slice(0, 1)) tasks.push(t);
+  for (const t of ranked) { if (tasks.length >= 12) break; if (!tasks.includes(t)) tasks.push(t); }
+  tasks.length = Math.min(tasks.length, 12);
   tasks.sort((a, b) => a.level - b.level);
-  const concepts = CONCEPTS.map((c) => ({ c, r: rel(c.topics) })).sort((a, b) => b.r - a.r);
-  const pickedC = concepts.filter((x) => x.r > 0).slice(0, 10).map((x) => x.c);
+  const concepts = CONCEPTS.map((c) => ({ c, r: relC(c.topics) })).sort((a, b) => b.r - a.r);
+  const pickedC = concepts.filter((x) => x.r > 0).slice(0, 12).map((x) => x.c);
   for (const must of [CONCEPTS.find((c) => c.topics.includes('behavioural')), CONCEPTS.find((c) => /logical order/.test(c.q))]) if (!pickedC.includes(must)) pickedC.push(must);
   const topTopics = Object.entries(score).filter(([t]) => t !== 'basics').sort((a, b) => b[1] - a[1]).filter(([, v]) => v > 1).slice(0, 6);
   const dialects = DIALECTS.filter(([re]) => re.test(text));
@@ -294,7 +305,7 @@ function analyse(text) {
 
 function renderPrep(a) {
   const out = $('#prepOut');
-  if (!a.topTopics.length && a.hits.length === 0) {
+  if (a.none || (!a.topTopics.length && a.hits.length === 0)) {
     out.innerHTML = `<section class="panel"><h2>No SQL skills found</h2><p class="muted">This description doesn’t mention SQL-related skills I recognise. Paste the full description, including the requirements section. Meanwhile, try the general plan from the Practice tab.</p></section>`;
     return;
   }
@@ -345,8 +356,7 @@ $('#analyseBtn').onclick = () => {
   if (text.length < 40) { $('#prepOut').innerHTML = '<section class="panel"><p>Paste a longer job description (at least a few sentences).</p></section>'; return; }
   store.set('sql.jd', text);
   const a = analyse(text);
-  state.plan = a.tasks.map((t) => t.id); store.set('sql.plan', state.plan);
-  state.topic = 'plan'; topicOptions(); renderTasks();
+  if (!a.none && a.tasks.length) { state.plan = a.tasks.map((t) => t.id); store.set('sql.plan', state.plan); state.topic = 'plan'; topicOptions(); renderTasks(); }
   renderPrep(a);
 };
 $('#jdClear').onclick = () => { $('#jd').value = ''; $('#prepOut').innerHTML = ''; store.set('sql.jd', ''); };
