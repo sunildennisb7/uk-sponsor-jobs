@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SQL Practice & Interview Prep · UK Sponsor Jobs</title>
+<meta name="theme-color" content="#0f3d5e">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{const t=JSON.parse(localStorage.getItem("usj.theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="sql.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <h1>SQL Practice &amp; Interview Prep</h1>
+      <p class="sub" id="dbStatus">Loading database…</p>
+    </div>
+    <div class="top-actions">
+      <a class="ghost" href="../">← Jobs</a>
+      <button class="ghost" id="themeBtn">Theme: Auto</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tabPractice" aria-selected="true">Practice</button>
+      <button role="tab" id="tabPrep" aria-selected="false">Interview prep</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="practice">
+  <div class="sql-grid">
+    <section class="sql-main">
+      <div id="mockBar" class="mock-bar" hidden></div>
+      <article id="taskCard" class="task-card" hidden>
+        <div class="task-head">
+          <div>
+            <p class="task-meta" id="taskMeta"></p>
+            <h2 id="taskTitle"></h2>
+          </div>
+          <button class="ghost small" id="taskClose" aria-label="Close task">✕</button>
+        </div>
+        <p id="taskPrompt"></p>
+        <details id="taskHintBox"><summary>Hint</summary><p id="taskHint"></p></details>
+        <div class="actions">
+          <button class="primary" id="checkBtn">Check my answer</button>
+          <button class="ghost" id="solutionBtn">Show solution</button>
+          <button class="ghost" id="nextBtn">Next task →</button>
+        </div>
+        <div id="checkResult" class="check" hidden></div>
+        <pre id="solutionBox" class="solution" hidden></pre>
+      </article>
+
+      <div class="editor-wrap">
+        <label for="editor" class="sr">SQL editor</label>
+        <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Write SQL here, e.g.  SELECT * FROM users LIMIT 10;"></textarea>
+        <div class="editor-bar">
+          <button class="primary" id="runBtn">▶ Run <span class="kbd">Ctrl/⌘ + Enter</span></button>
+          <button class="ghost" id="resetBtn" title="Rebuild the practice database (undo any changes you made)">Reset database</button>
+          <button class="ghost" id="clearBtn">Clear</button>
+          <span class="muted small" id="runInfo"></span>
+        </div>
+      </div>
+      <div id="results" class="results"><p class="muted">Results appear here. This is SQLite: standard SQL with joins, CTEs, window functions, views and indexes. Data changes stay until you press Reset.</p></div>
+    </section>
+
+    <aside class="sql-side">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Practice tasks</h2>
+          <span class="muted small" id="progress"></span>
+        </div>
+        <select id="topicFilter" aria-label="Filter tasks by topic"></select>
+        <ol id="taskList" class="task-list"></ol>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Database</h2><span class="muted small">tap a table</span></div>
+        <div id="schema"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<main class="wrap" id="prep" hidden>
+  <section class="panel prep-input">
+    <h2>Paste a job description</h2>
+    <p class="muted small">Paste the full job description. The app finds the SQL skills it asks for, then builds a prep plan: hands-on tasks you can check here, interview questions with model answers, dialect notes and talking points.</p>
+    <textarea id="jd" rows="9" placeholder="Paste the job description here…"></textarea>
+    <div class="actions">
+      <button class="primary" id="analyseBtn">Analyse &amp; build my prep plan</button>
+      <button class="ghost" id="jdClear">Clear</button>
+    </div>
+  </section>
+  <div id="prepOut"></div>
+</main>
+
+<footer class="wrap foot">
+  <p>Everything runs in your browser. Your queries and progress are saved on this device only. The practice data is fictional and based on SAP-style tables (users, roles, transaction codes, invoices, ledger).</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script type="module" src="app.js?v=2"></script>
+</body>
+</html>

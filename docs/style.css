@@ -37,7 +37,7 @@ a { color: var(--accent); }
 .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 h1 { font-size: 1.25rem; margin: 0; letter-spacing: -.01em; }
 .sub { margin: 0; opacity: .8; font-size: .82rem; }
-.top .ghost { color: #fff; border-color: rgba(255, 255, 255, .35); }
+.top a.ghost, .top .ghost { color: #fff; border-color: rgba(255, 255, 255, .35); }
 .profile { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 .profile .lbl { font-size: .8rem; opacity: .8; margin-right: 2px; }
 .profile button { background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: .85rem; cursor: pointer; min-height: 34px; }

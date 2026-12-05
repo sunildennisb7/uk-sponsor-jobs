@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{const t=JSON.parse(localStorage.getItem("usj.theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -20,6 +20,7 @@
       <p class="sub" id="updated">Loading…</p>
     </div>
     <div class="top-actions">
+      <a class="ghost" href="sql/">SQL practice</a>
       <button class="ghost" id="themeBtn" title="Switch between automatic, light and dark theme">Theme: Auto</button>
       <button class="ghost" id="helpBtn" aria-haspopup="dialog">How it works</button>
     </div>
@@ -120,10 +121,11 @@
     <div class="actions">
       <a class="primary open" target="_blank" rel="noopener">Open job</a>
       <button class="ghost copy">Copy question for employer</button>
+      <button class="ghost prep">Prep SQL interview</button>
     </div>
   </article>
 </template>
 
-<script src="app.js?v=5" type="module"></script>
+<script src="app.js?v=6" type="module"></script>
 </body>
 </html>

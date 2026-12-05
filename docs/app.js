@@ -194,6 +194,10 @@ function card(j) {
   const paint = () => { const on = state.saved.has(j.id); star.classList.toggle('on', on); star.textContent = on ? '★' : '☆'; star.setAttribute('aria-pressed', String(on)); };
   paint();
   star.onclick = () => { state.saved.has(j.id) ? state.saved.delete(j.id) : state.saved.add(j.id); store.set('saved', [...state.saved]); paint(); };
+  el.querySelector('.prep').onclick = () => {
+    store.set('jd', `${j.title}\n${j.company || ''}\n\n${j.snippet || ''}`);
+    location.href = 'sql/#prep';
+  };
   el.querySelector('.copy').onclick = async () => {
     try { await navigator.clipboard.writeText(employerQuestion(j)); toast('Question copied. Paste it into your application or message.'); }
     catch { prompt('Copy this question:', employerQuestion(j)); }
