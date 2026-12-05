@@ -25,7 +25,7 @@ async function getJson(url, opts = {}) {
   for (let i = 0; i < 3; i++) {
     try {
       const r = await fetch(url, { ...opts, headers: { ...UA, ...(opts.headers || {}) }, signal: AbortSignal.timeout(30000) });
-      if (r.status === 429) { await sleep(5000 * (i + 1)); continue; }
+      if (r.status === 429) { if (i === 2) throw new Error('HTTP 429 (rate limited)'); await sleep(8000 * (i + 1)); continue; }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return await r.json();
     } catch (e) { if (i === 2) throw e; await sleep(1500); }
@@ -183,76 +183,9 @@ async function careerPages() {
 }
 
 
-// Workday career sites (used by many large SAP employers). Their public job-search feed is
-// rate-limited, so this runs at most twice a day, with a pause between calls.
-const WD_UK = /^(united kingdom|uk|great britain)$/i;
-function parseAgo(t = '') {
-  if (/today/i.test(t)) return new Date();
-  if (/yesterday/i.test(t)) return new Date(Date.now() - 864e5);
-  const m = t.match(/(\d+)\+?\s*day/i); return m ? new Date(Date.now() - +m[1] * 864e5) : null;
-}
-async function workday() {
-  const sites = companies.workday || [];
-  if (!sites.length) return;
-  if (state.lastWorkday && Date.now() - Date.parse(state.lastWorkday) < 11 * 3600e3 && !process.env.FORCE_WORKDAY) {
-    return (sources.workday = { ok: true, skipped: 'Runs twice a day to respect Workday rate limits', last: state.lastWorkday });
-  }
-  const terms = companies.workdaySearch || ['SAP'];
-  const known = new Set(prev.jobs.map((j) => j.id));
-  state.wdFacet ??= {};
-  const per = {}; const errors = []; let count = 0;
-  for (const { name, url } of sites) {
-    const m = url.match(/https:\/\/([^.]+)\.(wd\d+)\.myworkdayjobs\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?([^/?#]+)/);
-    if (!m) { errors.push(`${name}: bad URL`); continue; }
-    const [, tenant, wd, site] = m;
-    const api = `https://${tenant}.${wd}.myworkdayjobs.com/wday/cxs/${tenant}/${site}`;
-    const post = (body) => getJson(api + '/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
-    per[name] = 0;
-    try {
-      // find this site's "United Kingdom" location filter (cached)
-      let facet = state.wdFacet[url];
-      if (!facet) {
-        const d = await post({ appliedFacets: {}, limit: 1, offset: 0, searchText: '' });
-        const walk = (fs, parent) => { for (const f of fs || []) for (const v of f.values || []) {
-          if (!facet && WD_UK.test(v.descriptor || '') && v.id) facet = { param: f.facetParameter || parent, id: v.id };
-          if (v.values) walk([v], f.facetParameter || parent);
-        } };
-        walk(d.facets);
-        if (!facet) { errors.push(`${name}: no UK filter`); continue; }
-        state.wdFacet[url] = facet;
-        await sleep(2500);
-      }
-      const seen = new Set();
-      for (const term of terms) {
-        for (let offset = 0; offset < 60; offset += 20) {
-          const d = await post({ appliedFacets: { [facet.param]: [facet.id] }, limit: 20, offset, searchText: term });
-          await sleep(2500);
-          for (const p of d.jobPostings || []) {
-            if (seen.has(p.externalPath)) continue; seen.add(p.externalPath);
-            const id = `wd-${tenant}-${(p.bulletFields || [])[0] || p.externalPath.split('_').pop()}`;
-            if (known.has(id)) continue; // assessed in an earlier run
-            if (!categorise(p.title, '', true).length && !/\bsap\b/i.test(p.title)) continue;
-            let text = '', posted = parseAgo(p.postedOn), loc = p.locationsText;
-            try {
-              const det = (await getJson(api + p.externalPath, { headers: { Accept: 'application/json' } })).jobPostingInfo || {};
-              text = strip(det.jobDescription || ''); if (det.startDate) posted = new Date(det.startDate); loc = det.location || loc;
-              await sleep(1500);
-            } catch {}
-            raw.push({ id, source: 'Career page', title: p.title, company: name, location: loc, url: `https://${tenant}.${wd}.myworkdayjobs.com/${site}${p.externalPath}`, posted: (posted || new Date()).toISOString(), text, careerPage: true });
-            per[name]++; count++;
-          }
-          if ((d.jobPostings || []).length < 20) break;
-        }
-      }
-    } catch (e) { errors.push(`${name}: ${e.message}`); }
-  }
-  state.lastWorkday = new Date().toISOString();
-  sources.workday = { ok: errors.length === 0, count, per, ...(errors.length ? { error: errors.join('; ') } : {}) };
-}
-
 // ---------- Run ----------
 await loadSponsors();
-await Promise.all([reed(), adzuna(), careerPages(), workday()]);
+await Promise.all([reed(), adzuna(), careerPages()]);
 
 const now = new Date().toISOString();
 const prevById = new Map(prev.jobs.map((j) => [j.id, j]));
@@ -286,6 +219,6 @@ for (const j of fresh) merged.set(j.id, j);
 const jobs = [...merged.values()].filter((j) => Date.parse(j.posted) > cutoff).sort((a, b) => Date.parse(b.posted) - Date.parse(a.posted)).slice(0, MAX_JOBS);
 
 await fs.mkdir(path.dirname(OUT), { recursive: true });
-await fs.writeFile(OUT, JSON.stringify({ generatedAt: now, rules: RULES, categories: keywords.categories.map(({ id, label, search }) => ({ id, label, search })), sources, jobs }));
+await fs.writeFile(OUT, JSON.stringify({ generatedAt: now, rules: RULES, categories: keywords.categories.map(({ id, label, search }) => ({ id, label, search })), careerLinks: companies.careerLinks || [], sources, jobs }));
 await fs.writeFile(STATE, JSON.stringify(state, null, 2));
 console.log(JSON.stringify({ total: jobs.length, newThisRun: fresh.filter((j) => j.firstSeen === now).length, sources }, null, 2));

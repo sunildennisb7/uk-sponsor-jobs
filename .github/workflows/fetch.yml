@@ -26,7 +26,6 @@ jobs:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           FORCE_ADZUNA: ${{ github.event_name == 'push' && '1' || '' }}
-          FORCE_WORKDAY: ${{ github.event_name == 'push' && '1' || '' }}
         run: node scripts/fetch.mjs
       - name: Commit data
         run: |
