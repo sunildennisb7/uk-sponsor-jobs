@@ -1,7 +1,20 @@
 {
-  "_help": "Company career pages read directly (no key needed). Add employers that use Greenhouse, Lever, Ashby or SmartRecruiters: the id is the name in their careers URL, e.g. boards.greenhouse.io/<id>, jobs.lever.co/<id>, jobs.ashbyhq.com/<id>, careers.smartrecruiters.com/<id>. Only UK-located roles that match your categories are kept.",
-  "greenhouse": ["monzo", "gocardless", "wise", "deliveroo", "cleo", "elastic", "datadog"],
-  "lever": ["palantir", "spotify"],
-  "ashby": ["multiverse", "synthesia", "ramp"],
-  "smartrecruiters": ["BoschGroup", "Experian"]
+  "_help": "Company career pages read directly (no key needed). Greenhouse/Lever/Ashby/SmartRecruiters: the id is the name in their careers URL, e.g. boards.greenhouse.io/<id>, jobs.lever.co/<id>, jobs.ashbyhq.com/<id>, careers.smartrecruiters.com/<id>. Workday: paste the careers site address (https://<company>.wdN.myworkdayjobs.com/<Site>). Workday sites are searched for the workdaySearch terms, UK jobs only, twice a day. Only roles matching your categories are kept.",
+  "greenhouse": ["monzo", "gocardless", "wise", "deliveroo", "cleo", "elastic", "datadog", "pingidentity", "okta", "onapsis", "beyondtrust", "valtech", "tcs"],
+  "lever": ["palantir", "spotify", "saviynt"],
+  "ashby": ["multiverse", "synthesia", "ramp", "thoughtworks", "delinea"],
+  "smartrecruiters": ["BoschGroup", "Experian", "Version1", "Endava", "HitachiSolutions"],
+  "workdaySearch": ["SAP", "GRC", "Identity Access", "Power BI", "Data Scientist"],
+  "workday": [
+    { "name": "Accenture", "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers" },
+    { "name": "Avanade", "url": "https://accenture.wd103.myworkdayjobs.com/AvanadeCareers" },
+    { "name": "PwC", "url": "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers" },
+    { "name": "DXC Technology", "url": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs" },
+    { "name": "Kyndryl", "url": "https://kyndryl.wd5.myworkdayjobs.com/KyndrylProfessionalCareers" },
+    { "name": "Shell", "url": "https://shell.wd3.myworkdayjobs.com/ShellCareers" },
+    { "name": "GSK", "url": "https://gsk.wd5.myworkdayjobs.com/GSKCareers" },
+    { "name": "Airbus", "url": "https://ag.wd3.myworkdayjobs.com/Airbus" },
+    { "name": "SailPoint", "url": "https://sailpoint.wd1.myworkdayjobs.com/SailPoint" },
+    { "name": "Strada", "url": "https://strada.wd12.myworkdayjobs.com/careers" }
+  ]
 }

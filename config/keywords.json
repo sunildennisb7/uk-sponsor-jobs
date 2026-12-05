@@ -1,38 +1,242 @@
 {
   "_help": "Each category is searched on Reed and Adzuna using 'search', and a job is put in the category if its title/description contains any 'match' phrase (case-insensitive). Add your own categories at the bottom. strong=true means a match anywhere in a career-page job description counts (otherwise career-page jobs must match in the title). Saving this file on GitHub triggers a fresh fetch.",
   "categories": [
-    { "id": "sap-grc", "strong": true, "label": "SAP GRC",
-      "search": ["SAP GRC", "SAP Governance Risk Compliance", "SAP Access Control"],
-      "match": ["sap grc", "grc access control", "sap access control", "sap process control", "sap governance", "grc consultant", "sap risk management"] },
-    { "id": "sap-security", "strong": true, "label": "SAP Security",
-      "search": ["SAP Security", "SAP Security Consultant", "SAP Authorisation"],
-      "match": ["sap security", "sap authori", "sap basis security", "s/4hana security", "s4hana security", "sap role design", "su24", "sap fiori security"] },
-    { "id": "access-auth", "label": "Access & Authorisation Controls",
-      "search": ["Access Control Analyst", "Authorisation Controls", "Role Based Access Control", "Segregation of Duties"],
-      "match": ["access control", "authorisation", "authorization", "segregation of duties", "sod ", "rbac", "role based access", "user access review", "privileged access"] },
-    { "id": "iam", "strong": true, "label": "Identity & Access Management",
-      "search": ["Identity Access Management", "IAM Engineer", "IAM Analyst", "SailPoint", "Okta", "CyberArk"],
-      "match": ["identity and access", "identity & access", "identity access management", " iam ", "iam engineer", "iam analyst", "iam consultant", "sailpoint", "okta", "cyberark", "saviynt", "entra id", "azure ad", "ping identity", "forgerock", "pam "] },
-    { "id": "fin-controls", "strong": true, "label": "Finance Controls – SAP GRC",
-      "search": ["SAP Process Control", "Finance Controls SAP", "SOX Controls SAP", "IT General Controls"],
-      "match": ["process control", "financial controls", "finance controls", "internal controls", "sox", "itgc", "it general controls", "controls testing", "continuous controls monitoring"] },
-    { "id": "sap-ai", "strong": true, "label": "AI in SAP",
-      "search": ["SAP AI", "SAP Joule", "SAP BTP AI", "SAP Business AI", "SAP Generative AI"],
-      "match": ["sap ai", "joule", "sap business ai", "ai core", "sap btp", "generative ai sap", "sap genai", "sap machine learning", "sap datasphere", "sap analytics cloud"] },
-    { "id": "sql", "label": "SQL",
-      "search": ["SQL Developer", "SQL Analyst", "SQL Engineer"],
-      "match": ["sql", "t-sql", "pl/sql", "postgres", "snowflake"] },
-    { "id": "python-ai-sap", "label": "Python AI for SAP business",
-      "search": ["Python AI Engineer SAP", "Python SAP Integration", "AI Engineer Python ERP", "Machine Learning Engineer Python"],
-      "match": ["python", "llm", "machine learning", "ai engineer", "langchain", "genai", "generative ai"] },
-    { "id": "power-bi", "strong": true, "label": "Power BI",
-      "search": ["Power BI Developer", "Power BI Analyst", "Power BI Engineer"],
-      "match": ["power bi", "powerbi", "dax", "power query"] },
-    { "id": "predictive", "label": "Predictive analysis (Python)",
-      "search": ["Predictive Analytics Python", "Data Scientist Python", "Forecasting Analyst Python"],
-      "match": ["predictive", "forecasting", "data scientist", "machine learning", "scikit", "statistical model"] },
-    { "id": "data-python", "label": "Data analysis (Python)",
-      "search": ["Data Analyst Python", "Python Data Analysis", "Analytics Engineer Python"],
-      "match": ["data analys", "pandas", "python", "analytics engineer", "data engineer"] }
+    {
+      "id": "sap-grc",
+      "strong": true,
+      "label": "SAP GRC",
+      "search": [
+        "SAP GRC",
+        "SAP Governance Risk Compliance",
+        "SAP Access Control"
+      ],
+      "match": [
+        "sap grc",
+        "grc access control",
+        "sap access control",
+        "sap process control",
+        "sap governance",
+        "grc consultant",
+        "sap risk management"
+      ]
+    },
+    {
+      "id": "sap-security",
+      "strong": true,
+      "label": "SAP Security",
+      "search": [
+        "SAP Security",
+        "SAP Security Consultant",
+        "SAP Authorisation"
+      ],
+      "match": [
+        "sap security",
+        "sap authori",
+        "sap basis security",
+        "s/4hana security",
+        "s4hana security",
+        "sap role design",
+        "su24",
+        "sap fiori security"
+      ]
+    },
+    {
+      "id": "access-auth",
+      "label": "Access & Authorisation Controls",
+      "search": [
+        "Access Control Analyst",
+        "Authorisation Controls",
+        "Role Based Access Control",
+        "Segregation of Duties"
+      ],
+      "match": [
+        "access control",
+        "authorisation",
+        "authorization",
+        "segregation of duties",
+        "sod ",
+        "rbac",
+        "role based access",
+        "user access review",
+        "privileged access"
+      ]
+    },
+    {
+      "id": "iam",
+      "strong": true,
+      "label": "Identity & Access Management",
+      "search": [
+        "Identity Access Management",
+        "IAM Engineer",
+        "IAM Analyst",
+        "SailPoint",
+        "Okta",
+        "CyberArk"
+      ],
+      "match": [
+        "identity and access",
+        "identity & access",
+        "identity access management",
+        " iam ",
+        "iam engineer",
+        "iam analyst",
+        "iam consultant",
+        "sailpoint",
+        "okta",
+        "cyberark",
+        "saviynt",
+        "entra id",
+        "azure ad",
+        "ping identity",
+        "forgerock",
+        "pam "
+      ]
+    },
+    {
+      "id": "fin-controls",
+      "strong": true,
+      "label": "Finance Controls – SAP GRC",
+      "search": [
+        "SAP Process Control",
+        "Finance Controls SAP",
+        "SOX Controls SAP",
+        "IT General Controls"
+      ],
+      "match": [
+        "process control",
+        "financial controls",
+        "finance controls",
+        "internal controls",
+        "sox",
+        "itgc",
+        "it general controls",
+        "controls testing",
+        "continuous controls monitoring"
+      ]
+    },
+    {
+      "id": "sap-ai",
+      "strong": true,
+      "label": "AI in SAP",
+      "search": [
+        "SAP AI",
+        "SAP Joule",
+        "SAP BTP AI",
+        "SAP Business AI",
+        "SAP Generative AI"
+      ],
+      "match": [
+        "sap ai",
+        "joule",
+        "sap business ai",
+        "ai core",
+        "sap btp",
+        "generative ai sap",
+        "sap genai",
+        "sap machine learning",
+        "sap datasphere",
+        "sap analytics cloud"
+      ]
+    },
+    {
+      "id": "sql",
+      "label": "SQL",
+      "search": [
+        "SQL Developer",
+        "SQL Analyst",
+        "SQL Engineer"
+      ],
+      "match": [
+        "sql",
+        "t-sql",
+        "pl/sql",
+        "postgres",
+        "snowflake"
+      ]
+    },
+    {
+      "id": "python-ai-sap",
+      "label": "Python AI for SAP business",
+      "search": [
+        "Python AI Engineer SAP",
+        "Python SAP Integration",
+        "AI Engineer Python ERP",
+        "Machine Learning Engineer Python"
+      ],
+      "match": [
+        "python",
+        "llm",
+        "machine learning",
+        "ai engineer",
+        "langchain",
+        "genai",
+        "generative ai"
+      ]
+    },
+    {
+      "id": "power-bi",
+      "strong": true,
+      "label": "Power BI",
+      "search": [
+        "Power BI Developer",
+        "Power BI Analyst",
+        "Power BI Engineer"
+      ],
+      "match": [
+        "power bi",
+        "powerbi",
+        "dax",
+        "power query"
+      ]
+    },
+    {
+      "id": "predictive",
+      "label": "Predictive analysis (Python)",
+      "search": [
+        "Predictive Analytics Python",
+        "Data Scientist Python",
+        "Forecasting Analyst Python"
+      ],
+      "match": [
+        "predictive",
+        "forecasting",
+        "data scientist",
+        "machine learning",
+        "scikit",
+        "statistical model"
+      ]
+    },
+    {
+      "id": "data-python",
+      "label": "Data analysis (Python)",
+      "search": [
+        "Data Analyst Python",
+        "Python Data Analysis",
+        "Analytics Engineer Python"
+      ],
+      "match": [
+        "data analys",
+        "pandas",
+        "python",
+        "analytics engineer",
+        "data engineer"
+      ]
+    },
+    {
+      "id": "sap-other",
+      "label": "Other SAP roles",
+      "search": [
+        "SAP Consultant",
+        "SAP S/4HANA"
+      ],
+      "match": [
+        "sap ",
+        "s/4hana",
+        "s4hana",
+        "s/4 hana",
+        "successfactors",
+        "ariba"
+      ]
+    }
   ]
 }

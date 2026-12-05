@@ -20,7 +20,7 @@ The rules are in `scripts/eligibility.mjs`, taken from the Immigration Rules, Ap
 |---|---|---|
 | Reed API | `REED_API_KEY` | Free at https://www.reed.co.uk/developers/jobseeker |
 | Adzuna API | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | Free at https://developer.adzuna.com. Pulls in listings from many other boards |
-| Company career pages | none | Greenhouse / Lever / Ashby / SmartRecruiters: edit `config/companies.json` |
+| Company career pages | none | Greenhouse / Lever / Ashby / SmartRecruiters / Workday (Accenture, PwC, Avanade, DXC, Shell, GSK, Airbus…): edit `config/companies.json` |
 | UKVI sponsor register | none | Used only for the “show jobs likely to sponsor” filter |
 | LinkedIn, Indeed, Totaljobs, CV-Library, Find a job | — | Their terms don't allow automated collection, so the app shows one-tap searches filtered to the last 24h |
 
