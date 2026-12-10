@@ -33,5 +33,6 @@ Edit `config/keywords.json` on GitHub to change what is fetched. Saving it trigg
 ## Schedule
 - Jobs refresh every 2 hours (Adzuna twice a day, to stay within its free quota).
 - At about 06:30 UTC a **daily digest** issue is posted. GitHub emails it to you. Check *Settings → Notifications* on GitHub if it doesn't arrive.
+- **Extra email recipients:** the digest is also emailed to the addresses in the `ALERT_EMAILS` secret (comma-separated), sent from Gmail. Add three repository secrets under *Settings → Secrets and variables → Actions*: `ALERT_EMAILS`, `GMAIL_USER` (the sending Gmail address) and `GMAIL_APP_PASSWORD` (a Google app password, from myaccount.google.com/apppasswords; needs 2-Step Verification). Until they're set, the email step is skipped with a warning.
 
 Guidance only, not legal advice. The employer chooses the SOC code, so confirm it with them.

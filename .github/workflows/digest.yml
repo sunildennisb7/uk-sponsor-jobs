@@ -26,3 +26,33 @@ jobs:
           gh label create digest --color 1668a8 --description "Daily job digest" --force
           for n in $(gh issue list --label digest --state open --json number -q '.[].number'); do gh issue close "$n" --reason completed; done
           gh issue create --label digest --title "Sponsor-eligible roles $(date -u +'%a %d %b %Y') ($(cat digest-count.txt) new)" --body-file digest.md
+      # Extra email alerts. Set these repository secrets (Settings → Secrets and variables → Actions):
+      #   ALERT_EMAILS        recipients, comma-separated (kept secret because this repo is public)
+      #   GMAIL_USER          the Gmail address that sends the alerts
+      #   GMAIL_APP_PASSWORD  a Google app password for that account (not the normal password)
+      - name: Check email settings
+        id: mail
+        env:
+          TO: ${{ secrets.ALERT_EMAILS }}
+          SMTP_USER: ${{ secrets.GMAIL_USER }}
+          SMTP_PASS: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          n=$(cat digest-count.txt)
+          if [ "$n" = "0" ]; then echo "Nothing new today, no email"; exit 0; fi
+          if [ -z "$TO" ] || [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASS" ]; then echo "::warning::Email alerts skipped: add the ALERT_EMAILS, GMAIL_USER and GMAIL_APP_PASSWORD secrets"; exit 0; fi
+          echo "send=yes" >> "$GITHUB_OUTPUT"
+          echo "subject=Sponsor-eligible roles $(date -u +'%a %d %b %Y') ($n new)" >> "$GITHUB_OUTPUT"
+      - name: Email the digest
+        if: steps.mail.outputs.send == 'yes'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.GMAIL_USER }}
+          password: ${{ secrets.GMAIL_APP_PASSWORD }}
+          from: UK Sponsor Jobs <${{ secrets.GMAIL_USER }}>
+          to: ${{ secrets.ALERT_EMAILS }}
+          subject: ${{ steps.mail.outputs.subject }}
+          html_body: file://digest.md
+          convert_markdown: true
