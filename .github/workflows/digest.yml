@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "23 6 * * *"    # 06:23 UTC every day
   workflow_dispatch:
+    inputs:
+      send_all:
+        description: 'Email ALL current sponsor-eligible roles (one-off, no GitHub issue)'
+        type: boolean
+        default: false
 permissions:
   contents: read
   issues: write
@@ -17,8 +22,10 @@ jobs:
       - name: Build digest
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          ALL: ${{ inputs.send_all && '1' || '' }}
         run: node scripts/digest.mjs
       - name: Post digest issue (GitHub emails it to you)
+        if: ${{ !inputs.send_all }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -36,12 +43,13 @@ jobs:
           TO: ${{ secrets.ALERT_EMAILS }}
           SMTP_USER: ${{ secrets.GMAIL_USER }}
           SMTP_PASS: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALL: ${{ inputs.send_all && '1' || '' }}
         run: |
           n=$(cat digest-count.txt)
           if [ "$n" = "0" ]; then echo "Nothing new today, no email"; exit 0; fi
           if [ -z "$TO" ] || [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASS" ]; then echo "::warning::Email alerts skipped: add the ALERT_EMAILS, GMAIL_USER and GMAIL_APP_PASSWORD secrets"; exit 0; fi
           echo "send=yes" >> "$GITHUB_OUTPUT"
-          echo "subject=Sponsor-eligible roles $(date -u +'%a %d %b %Y') ($n new)" >> "$GITHUB_OUTPUT"
+          if [ -n "$ALL" ]; then echo "subject=All current sponsor-eligible roles: $n jobs ($(date -u +'%d %b %Y'))" >> "$GITHUB_OUTPUT"; else echo "subject=Sponsor-eligible roles $(date -u +'%a %d %b %Y') ($n new)" >> "$GITHUB_OUTPUT"; fi
       - name: Email the digest
         if: steps.mail.outputs.send == 'yes'
         uses: dawidd6/action-send-mail@v3
