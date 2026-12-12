@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <script>try{const t=JSON.parse(localStorage.getItem("usj.theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../style.css?v=6">
-<link rel="stylesheet" href="opps.css?v=1">
+<link rel="stylesheet" href="opps.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -27,6 +27,7 @@
   <div class="wrap">
     <nav class="otabs" role="tablist" id="tabs">
       <button role="tab" data-tab="all" aria-selected="true">All live <span class="n" data-n="all"></span></button>
+      <button role="tab" data-tab="anywhere" aria-selected="false">🌍 Work from anywhere <span class="n" data-n="anywhere"></span></button>
       <button role="tab" data-tab="remote" aria-selected="false">Remote jobs <span class="n" data-n="remote"></span></button>
       <button role="tab" data-tab="contract" aria-selected="false">UK contracts <span class="n" data-n="contract"></span></button>
       <button role="tab" data-tab="freelance" aria-selected="false">Freelance projects <span class="n" data-n="freelance"></span></button>
@@ -63,16 +64,21 @@
 </section>
 
 <main class="wrap">
+  <section id="anyNote" class="any-note" hidden>
+    <p><b>Open to people in any country.</b> These remote jobs say “worldwide” or “anywhere in the world”, and freelance projects can be done from anywhere. Some employers still limit time zones or pay through a contractor platform, so read the ad.</p>
+    <p class="muted small">Where you live decides the rules: on a UK Skilled Worker visa you can only work for your sponsor, so check your visa first. If you work from another country, that country’s visa and tax rules apply.</p>
+    <p class="small">Also open worldwide (search them directly): <a href="https://www.upwork.com/nx/search/jobs/?q=SAP%20GRC" target="_blank" rel="noopener">Upwork</a> · <a href="https://www.toptal.com/talent/apply" target="_blank" rel="noopener">Toptal</a> · <a href="https://www.fiverr.com/start_selling" target="_blank" rel="noopener">Fiverr</a> · <a href="https://contra.com/" target="_blank" rel="noopener">Contra</a> · <a href="https://glginsights.com/" target="_blank" rel="noopener">GLG expert calls</a> · <a href="https://outlier.ai/" target="_blank" rel="noopener">Outlier</a> · <a href="https://www.kaggle.com/competitions" target="_blank" rel="noopener">Kaggle</a> · <a href="https://www.hackerone.com/hackers" target="_blank" rel="noopener">HackerOne</a> (availability by country varies).</p>
+  </section>
   <p class="count" id="count"></p>
   <div id="list" class="list"></div>
   <div id="ways" hidden></div>
 </main>
 
 <footer class="wrap foot">
-  <p>Live listings come from public feeds: <a href="https://remotive.com" rel="external">Remotive</a>, <a href="https://remoteok.com" rel="external">Remote OK</a>, <a href="https://jobicy.com" rel="external">Jobicy</a>, <a href="https://himalayas.app" rel="external">Himalayas</a>, <a href="https://www.arbeitnow.com" rel="external">Arbeitnow</a>, <a href="https://www.freelancer.com" rel="external">Freelancer.com</a>, <a href="https://www.find-tender.service.gov.uk" rel="external">Find a Tender</a> and <a href="https://www.contractsfinder.service.gov.uk" rel="external">Contracts Finder</a> (Open Government Licence), plus UK contract roles from Reed and Adzuna. They refresh about twice a day. Always apply on the original site.</p>
+  <p>Live listings come from public feeds: <a href="https://remotive.com" rel="external">Remotive</a>, <a href="https://remoteok.com" rel="external">Remote OK</a>, <a href="https://jobicy.com" rel="external">Jobicy</a>, <a href="https://himalayas.app" rel="external">Himalayas</a>, <a href="https://www.arbeitnow.com" rel="external">Arbeitnow</a>, <a href="https://weworkremotely.com" rel="external">We Work Remotely</a>, <a href="https://www.workingnomads.com" rel="external">Working Nomads</a>, <a href="https://www.freelancer.com" rel="external">Freelancer.com</a>, <a href="https://www.find-tender.service.gov.uk" rel="external">Find a Tender</a> and <a href="https://www.contractsfinder.service.gov.uk" rel="external">Contracts Finder</a> (Open Government Licence), plus UK contract roles from Reed and Adzuna. They refresh about twice a day. Always apply on the original site.</p>
   <p><b>Avoid scams:</b> never pay to get work or training, don’t move a client off the platform to WhatsApp or Telegram, never accept a cheque to “buy equipment”, and check UK companies on <a href="https://find-and-update.company-information.service.gov.uk/" rel="external">Companies House</a>.</p>
 </footer>
 
-<script type="module" src="app.js?v=1"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>

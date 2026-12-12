@@ -30,3 +30,5 @@
 .way li { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; font-size: .88rem; }
 .way li a { font-weight: 600; }
 .way li span { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+.any-note { background: var(--info-bg); border-radius: var(--radius); padding: 10px 14px; margin-top: 12px; font-size: .9rem; }
+.any-note p { margin: 4px 0; }

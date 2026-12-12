@@ -45,8 +45,9 @@ const catLabel = (id) => state.data?.categories.find((c) => c.id === id)?.label 
 const textOf = (x) => `${x.title} ${x.company} ${x.location} ${x.snippet}`.toLowerCase();
 
 function matches(x, ignoreCat = false, ignoreKind = false) {
-  if (!ignoreKind && state.tab !== 'all' && x.kind !== state.tab) return false;
-  if (state.ukOnly && !x.ukOk) return false;
+  const any = state.tab === 'anywhere';
+  if (!ignoreKind && state.tab !== 'all' && (any ? !x.anywhere : x.kind !== state.tab)) return false;
+  if (state.ukOnly && !x.ukOk && !any) return false;
   if (state.payOnly && !x.pay) return false;
   if (x.kind !== 'tender' && x.posted && Date.now() - Date.parse(x.posted) > state.age * 864e5) return false;
   if (state.q && !textOf(x).includes(state.q)) return false;
@@ -62,7 +63,8 @@ function renderTabs() {
   document.querySelectorAll('#tabs [data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   if (!state.data) return;
   const base = state.data.items.filter((x) => matches(x, false, true));
-  document.querySelectorAll('#tabs [data-n]').forEach((s) => { const k = s.dataset.n; s.textContent = k === 'all' ? base.length : base.filter((x) => x.kind === k).length; });
+  const anyBase = state.data.items.filter((x) => x.anywhere && matches({ ...x, ukOk: true }, false, true));
+  document.querySelectorAll('#tabs [data-n]').forEach((s) => { const k = s.dataset.n; s.textContent = k === 'all' ? base.length : k === 'anywhere' ? anyBase.length : base.filter((x) => x.kind === k).length; });
 }
 function renderCats() {
   const nav = $('#cats');
@@ -81,6 +83,7 @@ function card(x) {
     x.type ? esc(x.type) : '',
     x.kind === 'freelance' && x.bids != null ? `${x.bids} bid${x.bids === 1 ? '' : 's'} so far` : '',
     x.kind === 'tender' && x.closes ? `Closes ${fmtDate(x.closes)}` : '',
+    x.anywhere && state.tab !== 'anywhere' ? '🌍 Open worldwide' : '',
     !x.ukOk ? '<span class="where no">May be limited to another country</span>' : '',
   ].filter(Boolean).join(' · ');
   return `<article class="job">
@@ -112,6 +115,8 @@ function render() {
   renderTabs(); renderCats();
   const isWays = state.tab === 'ways';
   $('#toolbar').hidden = isWays; $('#list').hidden = isWays; $('#ways').hidden = !isWays;
+  $('#anyNote').hidden = state.tab !== 'anywhere';
+  $('#fUk').closest('label').hidden = state.tab === 'anywhere';
   if (isWays) { $('#count').textContent = ''; renderWays(); return; }
   if (!state.data) return;
   const list = state.data.items.filter((x) => matches(x));

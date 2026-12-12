@@ -41,7 +41,8 @@ Guidance only, not legal advice. The employer chooses the SOC code, so confirm i
 
 A second page lists other ways to earn with the same topics:
 
-- **Remote jobs** from Remotive, Remote OK, Jobicy, Himalayas and Arbeitnow (public APIs; each listing links back to its source).
+- **Work from anywhere**: remote jobs open to people in any country (Himalayas worldwide filter, Jobicy “anywhere”, We Work Remotely “Anywhere in the World”, Working Nomads “Global”, and others that say worldwide) plus freelance projects.
+- **Remote jobs** from Remotive, Remote OK, Jobicy, Himalayas, Arbeitnow, We Work Remotely and Working Nomads (public APIs and feeds; each listing links back to its source).
 - **UK contracts**: day-rate and fixed-term roles the main fetcher already found on Reed and Adzuna.
 - **Freelance projects** from the Freelancer.com public API.
 - **Public tenders** from Find a Tender and Contracts Finder (Open Government Licence).

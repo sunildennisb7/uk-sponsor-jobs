@@ -45,6 +45,9 @@ function categorise(title, tags, desc, descForAll = false) {
 // where an overseas remote job can be done from
 const UKOK = /\b(uk|u\.k\.|united kingdom|great britain|england|scotland|wales|london|europe|european|emea|eu\b|worldwide|world ?wide|anywhere|global|international|remote$)/i;
 const geoOk = (g) => !g || UKOK.test(g.trim());
+// open to people in any country (not "USA only", not a list of countries)
+const ANY = /worldwide|world ?wide|anywhere|\bglobal\b/i;
+const anyGeo = (g) => !!g && ANY.test(g) && !/\bonly\b/i.test(g);
 
 const items = []; const sources = {};
 async function source(name, fn) {
@@ -86,8 +89,10 @@ await source('remoteok', async () => {
 });
 await source('jobicy', async () => {
   const out = [];
-  for (const tag of ['sql', 'python', 'sap', 'power-bi', 'data-analyst', 'security']) {
-    const d = await getJSON(`https://jobicy.com/api/v2/remote-jobs?count=50&tag=${tag}`);
+  const calls = ['sql', 'python', 'sap', 'power-bi', 'data-analyst', 'security'].map((t) => `tag=${t}`)
+    .concat(['sql', 'python', 'data-analyst', 'power-bi', 'data-science'].map((t) => `tag=${t}&geo=anywhere`), ['geo=anywhere']);
+  for (const qs of calls) {
+    const d = await getJSON(`https://jobicy.com/api/v2/remote-jobs?count=50&${qs}`);
     for (const j of d.jobs || []) push(out, {
       id: 'jobicy-' + j.id, kind: 'remote', source: 'jobicy', sourceName: 'Jobicy', title: decode(j.jobTitle), company: j.companyName,
       location: j.jobGeo || 'Remote', ukOk: geoOk(j.jobGeo), type: (j.jobType || []).join(', '),
@@ -100,8 +105,10 @@ await source('jobicy', async () => {
 });
 await source('himalayas', async () => {
   const out = [];
-  for (const q of ['sql', 'python data', 'power bi', 'sap', 'identity access management', 'data analyst', 'machine learning']) {
-    const d = await getJSON(`https://himalayas.app/jobs/api/search?q=${encodeURIComponent(q)}`);
+  const qs = ['sql', 'python data', 'power bi', 'sap', 'identity access management', 'data analyst', 'machine learning'];
+  for (const q of [...qs, ...qs.map((x) => x + '|ww')]) { // second pass: jobs open worldwide
+    const [term, ww] = q.split('|');
+    const d = await getJSON(`https://himalayas.app/jobs/api/search?q=${encodeURIComponent(term)}${ww ? '&worldwide=true' : ''}`);
     for (const j of d.jobs || []) {
       const loc = (j.locationRestrictions || []).join(', ');
       push(out, {
@@ -125,6 +132,34 @@ await source('arbeitnow', async () => {
       posted: iso(j.created_at), url: j.url, snippet: clip(strip(j.description)), categories: categorise(j.title, (j.tags || []).join(' '), strip(j.description)),
     });
     await sleep(1200);
+  }
+  return out;
+});
+
+await source('workingnomads', async () => {
+  const d = await getJSON('https://www.workingnomads.com/api/exposed_jobs/');
+  const out = [];
+  for (const j of d || []) push(out, {
+    id: 'wn-' + j.url, kind: 'remote', source: 'workingnomads', sourceName: 'Working Nomads', title: decode(j.title), company: j.company_name,
+    location: j.location || 'Remote', ukOk: geoOk(j.location), type: j.category_name || '', pay: '', posted: iso(j.pub_date), url: j.url,
+    snippet: clip(strip(j.description)), categories: categorise(j.title, j.tags || '', strip(j.description)),
+  });
+  return out;
+});
+await source('weworkremotely', async () => {
+  const r = await fetch('https://weworkremotely.com/remote-jobs.rss', { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(45000) });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const xml = await r.text(); const out = [];
+  const tag = (block, name) => { const m = block.match(new RegExp(`<${name}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${name}>`)); return m ? decode(m[1].trim()) : ''; };
+  for (const block of xml.split('<item>').slice(1)) {
+    const full = tag(block, 'title'); const i = full.indexOf(': ');
+    const company = i > 0 ? full.slice(0, i) : ''; const title = i > 0 ? full.slice(i + 2) : full;
+    const region = tag(block, 'region'); const desc = strip(tag(block, 'description'));
+    push(out, {
+      id: 'wwr-' + tag(block, 'guid'), kind: 'remote', source: 'weworkremotely', sourceName: 'We Work Remotely', title, company,
+      location: region || 'Remote', ukOk: geoOk(region) || /europe|uk/i.test(region), type: tag(block, 'type'), pay: '', posted: iso(tag(block, 'pubDate')),
+      url: tag(block, 'link'), snippet: clip(desc), categories: categorise(title, tag(block, 'category') + ' ' + tag(block, 'skills'), desc),
+    });
   }
   return out;
 });
@@ -226,6 +261,8 @@ for (const x of items) {
   const k = (x.title + '|' + (x.company || '')).toLowerCase().replace(/[^a-z0-9|]/g, '');
   if (!byKey.has(k) && !byKey.has(x.id)) { byKey.set(k, x); }
 }
+for (const x of byKey.values()) x.anywhere = x.kind === 'freelance' || (x.kind === 'remote' && anyGeo(x.location));
 const all = [...byKey.values()].sort((a, b) => Date.parse(b.posted || 0) - Date.parse(a.posted || 0));
 await fs.writeFile(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), categories: keywords.categories.map(({ id, label }) => ({ id, label })), sources, items: all }));
+console.log(`Work from anywhere: ${all.filter((x) => x.anywhere).length}`);
 console.log(`Opportunities: ${all.length} (${Object.entries(all.reduce((m, x) => (m[x.kind] = (m[x.kind] || 0) + 1, m), {})).map(([k, v]) => k + ' ' + v).join(', ')})`);
