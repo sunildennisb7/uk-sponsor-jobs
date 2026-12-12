@@ -32,7 +32,7 @@ jobs:
           [ "$(cat digest-count.txt)" = "0" ] && { echo "Nothing new today"; exit 0; }
           gh label create digest --color 1668a8 --description "Daily job digest" --force
           for n in $(gh issue list --label digest --state open --json number -q '.[].number'); do gh issue close "$n" --reason completed; done
-          gh issue create --label digest --title "Sponsor-eligible roles $(date -u +'%a %d %b %Y') ($(cat digest-count.txt) new)" --body-file digest.md
+          gh issue create --label digest --title "$(cat digest-subject.txt)" --body-file digest.md
       # Extra email alerts. Set these repository secrets (Settings → Secrets and variables → Actions):
       #   ALERT_EMAILS        recipients, comma-separated (kept secret because this repo is public)
       #   GMAIL_USER          the Gmail address that sends the alerts
@@ -49,7 +49,7 @@ jobs:
           if [ "$n" = "0" ]; then echo "Nothing new today, no email"; exit 0; fi
           if [ -z "$TO" ] || [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASS" ]; then echo "::warning::Email alerts skipped: add the ALERT_EMAILS, GMAIL_USER and GMAIL_APP_PASSWORD secrets"; exit 0; fi
           echo "send=yes" >> "$GITHUB_OUTPUT"
-          if [ -n "$ALL" ]; then echo "subject=All current sponsor-eligible roles: $n jobs ($(date -u +'%d %b %Y'))" >> "$GITHUB_OUTPUT"; else echo "subject=Sponsor-eligible roles $(date -u +'%a %d %b %Y') ($n new)" >> "$GITHUB_OUTPUT"; fi
+          echo "subject=$(cat digest-subject.txt)" >> "$GITHUB_OUTPUT"
       - name: Email the digest
         if: steps.mail.outputs.send == 'yes'
         uses: dawidd6/action-send-mail@v3

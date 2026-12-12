@@ -114,7 +114,7 @@ await source('himalayas', async () => {
       push(out, {
         id: 'himalayas-' + (j.guid || j.applicationLink) + '-' + j.title, kind: 'remote', source: 'himalayas', sourceName: 'Himalayas', title: decode(j.title), company: j.companyName,
         location: loc || 'Worldwide', ukOk: !loc || loc.split(', ').some(geoOk), type: j.employmentType || '',
-        pay: j.minSalary ? money(SYM[j.currency] || '', +j.minSalary, +j.maxSalary, '/yr') : '', posted: iso(j.pubDate), url: j.applicationLink,
+        pay: j.minSalary ? money(SYM[j.currency] || '', +j.minSalary, +j.maxSalary, /hour/i.test(j.salaryPeriod) ? '/hr' : /month/i.test(j.salaryPeriod) ? '/month' : '/yr') : '', posted: iso(j.pubDate), url: j.applicationLink,
         snippet: clip(strip(j.excerpt || '')), categories: categorise(j.title, (j.categories || []).join(' '), strip(j.excerpt || '')),
       });
     }
@@ -261,7 +261,13 @@ for (const x of items) {
   const k = (x.title + '|' + (x.company || '')).toLowerCase().replace(/[^a-z0-9|]/g, '');
   if (!byKey.has(k) && !byKey.has(x.id)) { byKey.set(k, x); }
 }
-for (const x of byKey.values()) x.anywhere = x.kind === 'freelance' || (x.kind === 'remote' && anyGeo(x.location));
+// firstSeen: when this listing first appeared here (drives the daily email). Items from before this field existed use their posted date.
+const seenBefore = new Map((prev.items || []).map((p) => [p.id, p.firstSeen || p.posted || prev.generatedAt]));
+const nowIso = new Date().toISOString();
+for (const x of byKey.values()) {
+  x.anywhere = x.kind === 'freelance' || (x.kind === 'remote' && anyGeo(x.location));
+  x.firstSeen = seenBefore.get(x.id) || (prev.generatedAt ? nowIso : x.posted || nowIso);
+}
 const all = [...byKey.values()].sort((a, b) => Date.parse(b.posted || 0) - Date.parse(a.posted || 0));
 await fs.writeFile(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), categories: keywords.categories.map(({ id, label }) => ({ id, label })), sources, items: all }));
 console.log(`Work from anywhere: ${all.filter((x) => x.anywhere).length}`);
