@@ -36,3 +36,17 @@ Edit `config/keywords.json` on GitHub to change what is fetched. Saving it trigg
 - **Extra email recipients:** the digest is also emailed to the addresses in the `ALERT_EMAILS` secret (comma-separated), sent from Gmail. Add three repository secrets under *Settings → Secrets and variables → Actions*: `ALERT_EMAILS`, `GMAIL_USER` (the sending Gmail address) and `GMAIL_APP_PASSWORD` (a Google app password, from myaccount.google.com/apppasswords; needs 2-Step Verification). Until they're set, the email step is skipped with a warning.
 
 Guidance only, not legal advice. The employer chooses the SOC code, so confirm it with them.
+
+## Contracts, freelance & more (`/opps/`)
+
+A second page lists other ways to earn with the same topics:
+
+- **Remote jobs** from Remotive, Remote OK, Jobicy, Himalayas and Arbeitnow (public APIs; each listing links back to its source).
+- **UK contracts**: day-rate and fixed-term roles the main fetcher already found on Reed and Adzuna.
+- **Freelance projects** from the Freelancer.com public API.
+- **Public tenders** from Find a Tender and Contracts Finder (Open Government Licence).
+- **More ways to earn**: a curated list of marketplaces, expert networks, teaching, AI-training work, competitions and tender sites, with search links per topic.
+
+`scripts/opps.mjs` builds `docs/data/opps.json`. It runs inside the refresh workflow but only fetches about every 12 hours, because Remotive and Jobicy ask for infrequent polling (a manual run forces it). If a source fails, its previous listings are kept.
+
+The page shows a visa summary: Skilled Worker visa holders can't freelance or be self-employed, and supplementary work has limits. Check GOV.UK before taking extra work.

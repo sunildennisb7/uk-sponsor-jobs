@@ -27,6 +27,11 @@ jobs:
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           FORCE_ADZUNA: ${{ github.event_name == 'push' && '1' || '' }}
         run: node scripts/fetch.mjs
+      - name: Fetch contracts, freelance and tenders (about every 12 hours)
+        continue-on-error: true
+        env:
+          FORCE_OPPS: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: node scripts/opps.mjs
       - name: Commit data
         run: |
           git config user.name "jobs-bot"

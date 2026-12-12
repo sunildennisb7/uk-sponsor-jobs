@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contracts, Freelance & More · UK Sponsor Jobs</title>
+<meta name="theme-color" content="#0f3d5e">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{const t=JSON.parse(localStorage.getItem("usj.theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="opps.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <h1>Contracts, Freelance &amp; More</h1>
+      <p class="sub" id="updated">Loading…</p>
+    </div>
+    <div class="top-actions">
+      <a class="ghost" href="../">← Jobs</a>
+      <a class="ghost" href="../sql/">SQL practice</a>
+      <button class="ghost" id="themeBtn">Theme: Auto</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="otabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="all" aria-selected="true">All live <span class="n" data-n="all"></span></button>
+      <button role="tab" data-tab="remote" aria-selected="false">Remote jobs <span class="n" data-n="remote"></span></button>
+      <button role="tab" data-tab="contract" aria-selected="false">UK contracts <span class="n" data-n="contract"></span></button>
+      <button role="tab" data-tab="freelance" aria-selected="false">Freelance projects <span class="n" data-n="freelance"></span></button>
+      <button role="tab" data-tab="tender" aria-selected="false">Public tenders <span class="n" data-n="tender"></span></button>
+      <button role="tab" data-tab="ways" aria-selected="false">More ways to earn</button>
+    </nav>
+  </div>
+</header>
+
+<section class="wrap visa" id="visa">
+  <details id="visaBox">
+    <summary><b>Check your visa before taking extra or freelance work.</b> What each visa allows ▾</summary>
+    <ul id="visaList"></ul>
+    <p class="muted small">Summary only. Rules change: always check the official GOV.UK page and your visa conditions (BRP/eVisa) before you start. Working outside your conditions can cost you your visa.</p>
+  </details>
+</section>
+
+<nav class="cats wrap" id="cats" aria-label="Topics"></nav>
+
+<section class="wrap toolbar" id="toolbar">
+  <input type="search" id="q" placeholder="Filter by title, company, place…" aria-label="Filter">
+  <div class="toggles">
+    <label><input type="checkbox" id="fUk" checked> Only work I can do from the UK</label>
+    <label><input type="checkbox" id="fPay"> Shows pay</label>
+    <label>Posted
+      <select id="fAge" class="inline">
+        <option value="3">last 3 days</option>
+        <option value="7">last 7 days</option>
+        <option value="14" selected>last 14 days</option>
+        <option value="60">any time</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<main class="wrap">
+  <p class="count" id="count"></p>
+  <div id="list" class="list"></div>
+  <div id="ways" hidden></div>
+</main>
+
+<footer class="wrap foot">
+  <p>Live listings come from public feeds: <a href="https://remotive.com" rel="external">Remotive</a>, <a href="https://remoteok.com" rel="external">Remote OK</a>, <a href="https://jobicy.com" rel="external">Jobicy</a>, <a href="https://himalayas.app" rel="external">Himalayas</a>, <a href="https://www.arbeitnow.com" rel="external">Arbeitnow</a>, <a href="https://www.freelancer.com" rel="external">Freelancer.com</a>, <a href="https://www.find-tender.service.gov.uk" rel="external">Find a Tender</a> and <a href="https://www.contractsfinder.service.gov.uk" rel="external">Contracts Finder</a> (Open Government Licence), plus UK contract roles from Reed and Adzuna. They refresh about twice a day. Always apply on the original site.</p>
+  <p><b>Avoid scams:</b> never pay to get work or training, don’t move a client off the platform to WhatsApp or Telegram, never accept a cheque to “buy equipment”, and check UK companies on <a href="https://find-and-update.company-information.service.gov.uk/" rel="external">Companies House</a>.</p>
+</footer>
+
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>

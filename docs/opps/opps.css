@@ -1,0 +1,32 @@
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: .82rem; }
+.otabs { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+.otabs button { flex: none; background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .25); border-radius: 9px 9px 0 0; padding: 7px 12px; font: inherit; font-size: .88rem; cursor: pointer; min-height: 38px; }
+.otabs button[aria-selected="true"] { background: var(--bg); color: var(--ink); font-weight: 600; border-color: var(--bg); }
+.otabs .n { font-size: .75rem; opacity: .75; }
+
+.visa { padding-top: 12px; }
+.visa details { background: var(--warn-bg); color: var(--ink); border-radius: var(--radius); padding: 10px 14px; font-size: .9rem; }
+.visa summary { cursor: pointer; }
+.visa ul { margin: 8px 0 4px; padding-left: 18px; }
+.visa li { margin-bottom: 6px; }
+
+.toggles select.inline { width: auto; padding: 4px 8px; margin-left: 4px; }
+.kind { font-size: .7rem; font-weight: 700; letter-spacing: .03em; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+.k-remote { background: var(--info-bg); color: var(--info); }
+.k-contract { background: var(--warn-bg); color: var(--warn); }
+.k-freelance { background: var(--ok-bg); color: var(--ok); }
+.k-tender { background: var(--neu-bg); color: var(--neu); }
+.pay { font-weight: 600; font-size: .9rem; }
+.where.no { color: var(--bad); }
+
+.ways { display: grid; gap: 14px; padding-bottom: 20px; }
+.way { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+.way h2 { font-size: 1.02rem; margin: 0 0 4px; }
+.way > p { margin: 0 0 10px; color: var(--muted); font-size: .88rem; }
+.way ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 760px) { .way ul { grid-template-columns: 1fr 1fr; } }
+.way li { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; font-size: .88rem; }
+.way li a { font-weight: 600; }
+.way li span { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
